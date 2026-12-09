@@ -1,656 +1,348 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Store Admin | Mr Collins Finance</title>
-  <style>
-    :root {
-      --bg-page: #f8fafc;
-      --bg-white: #ffffff;
-      --text-dark: #0f172a;
-      --text-body: #475569;
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --danger: #dc2626;
-      --success: #16a34a;
-      --border: #e2e8f0;
-      --shadow: 0 8px 20px -4px rgba(15, 23, 42, 0.06);
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg-page);
-      color: var(--text-dark);
-      line-height: 1.5;
-    }
-
-    /* Top Bar */
-    .topbar {
-      background: var(--bg-white);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 50;
-    }
-
-    .topbar-inner {
-      max-width: 1000px;
-      margin: 0 auto;
-      padding: 14px 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .brand {
-      font-weight: 800;
-      font-size: 1.05rem;
-      color: var(--text-dark);
-    }
-
-    .brand span {
-      color: var(--primary);
-    }
-
-    .store-link {
-      text-decoration: none;
-      background: #eff6ff;
-      color: var(--primary);
-      border: 1px solid #bfdbfe;
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-size: 0.88rem;
-      font-weight: 700;
-    }
-
-    /* Main Container */
-    .container {
-      max-width: 1000px;
-      margin: 0 auto;
-      padding: 28px 20px 60px;
-    }
-
-    .page-title {
-      margin: 0 0 6px;
-      font-size: 1.6rem;
-      font-weight: 800;
-    }
-
-    .page-subtitle {
-      margin: 0 0 24px;
-      color: var(--text-body);
-      font-size: 0.95rem;
-    }
-
-    /* Layout Grid */
-    .admin-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 24px;
-    }
-
-    @media (min-width: 820px) {
-      .admin-grid {
-        grid-template-columns: 1.05fr 0.95fr;
-        align-items: start;
-      }
-    }
-
-    .card {
-      background: var(--bg-white);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 22px;
-      box-shadow: var(--shadow);
-      margin-bottom: 20px;
-    }
-
-    .card h2 {
-      margin: 0 0 14px;
-      font-size: 1.15rem;
-      font-weight: 700;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    label {
-      display: block;
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--text-dark);
-      margin-bottom: 6px;
-    }
-
-    input, textarea {
-      width: 100%;
-      padding: 11px 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.95rem;
-      font-family: inherit;
-      margin-bottom: 14px;
-      background: #ffffff;
-      color: var(--text-dark);
-      outline: none;
-    }
-
-    input:focus, textarea:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
-    }
-
-    .row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    .btn {
-      display: inline-block;
-      width: 100%;
-      padding: 12px 16px;
-      border-radius: 8px;
-      border: none;
-      font-size: 0.95rem;
-      font-weight: 700;
-      cursor: pointer;
-      text-align: center;
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #ffffff;
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-hover);
-    }
-
-    .btn-dark {
-      background: var(--text-dark);
-      color: #ffffff;
-    }
-
-    .btn-outline {
-      background: #ffffff;
-      color: var(--text-body);
-      border: 1px solid var(--border);
-      margin-top: 8px;
-    }
-
-    /* Status Box */
-    .status-box {
-      margin-top: 12px;
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-size: 0.88rem;
-      font-weight: 500;
-      background: #f1f5f9;
-      color: var(--text-body);
-    }
-
-    .status-box.ok {
-      background: #dcfce7;
-      color: #166534;
-    }
-
-    .status-box.err {
-      background: #fee2e2;
-      color: #991b1b;
-    }
-
-    /* Live Cover Preview */
-    .cover-preview {
-      width: 100%;
-      height: 150px;
-      border: 1px dashed var(--border);
-      border-radius: 10px;
-      margin-bottom: 14px;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #f8fafc;
-      color: #94a3b8;
-      font-size: 0.85rem;
-    }
-
-    .cover-preview img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    /* Book List Items */
-    .book-item {
-      display: flex;
-      gap: 12px;
-      padding: 14px 0;
-      border-bottom: 1px solid var(--border);
-      align-items: flex-start;
-    }
-
-    .book-item:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-
-    .book-thumb {
-      width: 64px;
-      height: 80px;
-      border-radius: 8px;
-      object-fit: cover;
-      background: #e2e8f0;
-      flex-shrink: 0;
-    }
-
-    .book-meta {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .book-meta h3 {
-      margin: 0 0 4px;
-      font-size: 1rem;
-      font-weight: 700;
-    }
-
-    .book-meta .price-tag {
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--primary);
-      margin-bottom: 4px;
-    }
-
-    .book-meta p {
-      margin: 0 0 8px;
-      font-size: 0.85rem;
-      color: var(--text-body);
-    }
-
-    .item-actions {
-      display: flex;
-      gap: 8px;
-    }
-
-    .mini-btn {
-      padding: 6px 12px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: #ffffff;
-      cursor: pointer;
-    }
-
-    .mini-btn.edit {
-      color: var(--primary);
-      border-color: #bfdbfe;
-      background: #eff6ff;
-    }
-
-    .mini-btn.del {
-      color: var(--danger);
-      border-color: #fecaca;
-      background: #fef2f2;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin Dashboard | Mr Collins Finance</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f3f1;color:#171717;font-family:'DM Sans',sans-serif}
+header{background:#111;color:#fff;padding:22px 5%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:'Playfair Display',serif;font-size:22px}
+.logo small{display:block;font:9px 'DM Sans',sans-serif;letter-spacing:4px;margin-top:3px}
+button{cursor:pointer;font:inherit}
+.btn{border:1px solid #111;background:#111;color:white;padding:12px 18px}
+.btn:hover{background:#444}
+.btn.white{background:white;color:#111;border-color:#ddd}
+.btn.danger{background:#8e2525;border-color:#8e2525}
+main{width:min(1050px,92%);margin:40px auto}
+h1,h2{font-family:'Playfair Display',serif;font-weight:500}
+h1{font-size:38px;margin:0 0 8px}
+.sub{color:#777;font-size:13px;margin-bottom:30px}
+.panel{background:white;padding:28px;margin:20px 0;border:1px solid #e5e5e5}
+label{display:block;font-size:12px;font-weight:600;margin:16px 0 7px}
+input,textarea,select{width:100%;padding:13px;border:1px solid #ddd;background:#fff;font:14px 'DM Sans',sans-serif}
+textarea{min-height:110px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.message{font-size:13px;margin:15px 0;color:#555;line-height:1.6}
+.book-row{display:grid;grid-template-columns:90px 1fr auto;gap:18px;align-items:center;padding:18px 0;border-bottom:1px solid #eee}
+.book-row img{width:90px;height:115px;object-fit:cover;background:#eee}
+.book-row h3{font-family:'Playfair Display',serif;font-size:19px;margin:0 0 7px}
+.book-row p{font-size:12px;color:#777;margin:5px 0}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.actions button{font-size:11px;padding:9px 11px}
+.hidden{display:none!important}
+#loginPanel{max-width:450px;margin:65px auto}
+#loginPanel h1{font-size:32px}
+.check{display:flex;align-items:center;gap:10px;font-size:13px}
+.check input{width:auto}
+#preview{max-width:120px;max-height:150px;object-fit:contain;margin-top:12px}
+@media(max-width:650px){
+ main{margin:25px auto}.panel{padding:19px}
+ .row{grid-template-columns:1fr}
+ .book-row{grid-template-columns:65px 1fr}
+ .book-row img{width:65px;height:90px}
+ .book-row .actions{grid-column:1/-1}
+ header{padding:18px 4%}
+}
+</style>
 </head>
 <body>
+<header>
+ <div class="logo">MR COLLINS<small>FINANCE · ADMIN</small></div>
+ <button class="btn white hidden" id="logoutBtn">Log out</button>
+</header>
 
-  <!-- Top Bar -->
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">MR COLLINS <span>ADMIN</span></div>
-      <a href="./index.html" target="_blank" class="store-link">Open Live Store &rarr;</a>
+<main>
+<section id="loginPanel" class="panel">
+ <h1>Admin login</h1>
+ <p class="sub">Sign in to manage the Mr Collins Finance ebook library.</p>
+ <form id="loginForm">
+  <label>Email address</label>
+  <input id="email" type="email" autocomplete="username" required>
+  <label>Password</label>
+  <input id="password" type="password" autocomplete="current-password" required>
+  <p><button class="btn" type="submit" id="loginBtn">Sign in</button></p>
+ </form>
+ <div class="message" id="loginMessage" aria-live="polite"></div>
+</section>
+
+<section id="dashboard" class="hidden">
+ <h1>Your ebook library</h1>
+ <p class="sub">Add, edit and manage the books displayed on your public website.</p>
+
+ <section class="panel">
+  <h2 id="formTitle">Add a new ebook</h2>
+  <form id="bookForm">
+   <input type="hidden" id="bookId">
+   <label>Ebook title</label>
+   <input id="title" required maxlength="180" placeholder="Enter the ebook title">
+
+   <label>Description</label>
+   <textarea id="description" maxlength="3000" placeholder="Describe what readers will learn"></textarea>
+
+   <div class="row">
+    <div>
+     <label>Category</label>
+     <input id="category" placeholder="e.g. Investing, Personal Finance">
     </div>
-  </header>
-
-  <main class="container">
-    <h1 class="page-title">eBook Store Manager</h1>
-    <p class="page-subtitle">Add, edit, or remove eBooks here. All prices are saved in <strong>US Dollars ($)</strong> and update your live store automatically.</p>
-
-    <!-- Step 1: Connect Token -->
-    <div class="card">
-      <h2>1. Connect Your GitHub Token</h2>
-      <label for="token">Personal Access Token (Fine-Grained)</label>
-      <input type="password" id="token" placeholder="Paste your github_pat_... token here" />
-      <button type="button" class="btn btn-dark" id="loadBtn" onclick="loadBooks()">Connect &amp; Load Books</button>
-      <div id="status" class="status-box">Paste your token above and tap "Connect &amp; Load Books" to start.</div>
+    <div>
+     <label>Price</label>
+     <input id="price" placeholder="e.g. $9.99 or ₦5,000">
     </div>
+   </div>
 
-    <div class="admin-grid">
-      <!-- Step 2: Add / Edit Book Form -->
-      <div class="card">
-        <h2 id="formHeading">2. Add New eBook</h2>
+   <label>Selar product / checkout link</label>
+   <input id="selar" type="url" placeholder="https://selar.com/..." required>
 
-        <label for="title">Book Title *</label>
-        <input type="text" id="title" placeholder="e.g. The Complete Guide to Investing" />
+   <label>Book cover image</label>
+   <input id="cover" type="file" accept="image/jpeg,image/png,image/webp">
+   <img id="preview" class="hidden" alt="Cover preview">
 
-        <div class="row-2">
-          <div>
-            <label for="price">Price (USD $) *</label>
-            <input type="text" id="price" placeholder="e.g. $15 or 15" />
-          </div>
-          <div>
-            <label for="link">Buy / Checkout Link *</label>
-            <input type="url" id="link" placeholder="https://selar.com/..." />
-          </div>
-        </div>
+   <label class="check">
+    <input type="checkbox" id="published">
+    Publish this ebook on the public website
+   </label>
 
-        <label for="cover">Cover Image Link (URL)</label>
-        <input type="url" id="cover" placeholder="https://..." oninput="updatePreview()" />
+   <p class="message">Choose a cover image in JPG, PNG or WebP format. The ebook file itself is delivered to customers through Selar.</p>
 
-        <div class="cover-preview" id="coverPreview">Cover preview appears here</div>
+   <button class="btn" type="submit" id="saveBtn">Save ebook</button>
+   <button class="btn white hidden" type="button" id="cancelBtn">Cancel edit</button>
+   <div class="message" id="formMessage" aria-live="polite"></div>
+  </form>
+ </section>
 
-        <label for="description">Book Description *</label>
-        <textarea id="description" rows="4" placeholder="Write a clear summary of what readers will learn..."></textarea>
+ <section class="panel">
+  <h2>Manage existing ebooks</h2>
+  <div id="bookList" class="message">Loading ebooks...</div>
+ </section>
+</section>
+</main>
 
-        <button type="button" class="btn btn-primary" id="saveBtn" onclick="saveForm()">Publish Book to Store</button>
-        <button type="button" class="btn btn-outline" id="cancelEditBtn" style="display:none;" onclick="resetForm()">Cancel Editing</button>
-      </div>
+<script>
+const SUPABASE_URL = "https://ziwyofegtwhfjopvosia.supabase.co";
+const SUPABASE_KEY = "sb_publishable_agUeSYpRMOOmXCqHhMIvhw_v6hX7V5h";
+const client = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-      <!-- Step 3: Live List of Books in Store -->
-      <div class="card">
-        <h2>
-          <span>3. Books in Your Store</span>
-          <span id="bookCount" style="font-size:0.85rem; color:#2563eb;">0 books</span>
-        </h2>
-        <div id="bookList">Connect your token above to view and manage your books.</div>
-      </div>
-    </div>
-  </main>
+const $ = id => document.getElementById(id);
+let currentBooks = [];
 
-  <script>
-    const OWNER = "financemrcollins-gif";
-    const REPO = "Mr-Collins-Finance-";
-    const PATH = "books.json";
+function message(id,text){$(id).textContent=text;}
+function safe(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+ }[c]));
+}
+function httpsUrl(value){
+ try{
+  const u=new URL(value);
+  return u.protocol==="https:"?u.href:"";
+ }catch{return "";}
+}
+function showDashboard(){
+ $("loginPanel").classList.add("hidden");
+ $("dashboard").classList.remove("hidden");
+ $("logoutBtn").classList.remove("hidden");
+ loadBooks();
+}
+function showLogin(){
+ $("loginPanel").classList.remove("hidden");
+ $("dashboard").classList.add("hidden");
+ $("logoutBtn").classList.add("hidden");
+}
+async function checkAdmin(){
+ const {data:{session}}=await client.auth.getSession();
+ if(!session){showLogin();return;}
+ const {data,error}=await client.rpc("is_admin");
+ if(error||data!==true){
+  await client.auth.signOut();
+  showLogin();
+  message("loginMessage","This account is not authorized to access the admin dashboard.");
+  return;
+ }
+ showDashboard();
+}
 
-    let books = [];
-    let fileSha = "";
-    let editIndex = -1;
-    let isBusy = false;
+$("loginForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ $("loginBtn").disabled=true;
+ message("loginMessage","Signing in...");
+ const {error}=await client.auth.signInWithPassword({
+  email:$("email").value.trim(),
+  password:$("password").value
+ });
+ $("loginBtn").disabled=false;
+ if(error){message("loginMessage",error.message);return;}
+ await checkAdmin();
+});
 
-    window.addEventListener("DOMContentLoaded", () => {
-      const saved = sessionStorage.getItem("mcf_gh_token");
-      if (saved) {
-        document.getElementById("token").value = saved;
-        loadBooks();
-      }
-    });
+$("logoutBtn").addEventListener("click",async()=>{
+ await client.auth.signOut();
+ showLogin();
+ message("loginMessage","You have signed out.");
+});
 
-    function toUsdPrice(raw) {
-      const text = String(raw || "").trim();
-      if (/coming soon|free|tbd/i.test(text)) return text;
-      const cleaned = text.replace(/₦|ngn|usd|\$/gi, "").trim();
-      if (!cleaned) return "$0";
-      return `$${cleaned}`;
-    }
+$("cover").addEventListener("change",()=>{
+ const file=$("cover").files[0];
+ if(!file){$("preview").classList.add("hidden");return;}
+ if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
+  message("formMessage","Please select a JPG, PNG or WebP image.");
+  $("cover").value="";
+  return;
+ }
+ if(file.size>5*1024*1024){
+  message("formMessage","Please choose an image smaller than 5 MB.");
+  $("cover").value="";
+  return;
+ }
+ $("preview").src=URL.createObjectURL(file);
+ $("preview").classList.remove("hidden");
+});
 
-    function setBusy(busy) {
-      isBusy = busy;
-      const loadBtn = document.getElementById("loadBtn");
-      const saveBtn = document.getElementById("saveBtn");
-      if (loadBtn) loadBtn.disabled = busy;
-      if (saveBtn) saveBtn.disabled = busy;
-    }
+async function uploadCover(file){
+ const extension=file.name.split(".").pop().toLowerCase();
+ const path=`${crypto.randomUUID()}.${extension}`;
+ const {error}=await client.storage.from("book-covers").upload(path,file,{
+  cacheControl:"3600",upsert:false,contentType:file.type
+ });
+ if(error)throw error;
+ const {data}=client.storage.from("book-covers").getPublicUrl(path);
+ return data.publicUrl;
+}
 
-    function setStatus(message, type = "") {
-      const box = document.getElementById("status");
-      box.textContent = message;
-      box.className = "status-box " + type;
-    }
+$("bookForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const save=$("saveBtn");
+ save.disabled=true;
+ message("formMessage","Saving ebook...");
+ try{
+  const id=$("bookId").value;
+  const title=$("title").value.trim();
+  const selar=httpsUrl($("selar").value.trim());
+  if(!selar)throw new Error("Please enter a valid HTTPS Selar link.");
 
-    function getToken() {
-      const token = document.getElementById("token").value.trim();
-      if (!token) {
-        setStatus("Please paste your GitHub token first.", "err");
-        return null;
-      }
-      sessionStorage.setItem("mcf_gh_token", token);
-      return token;
-    }
+  let coverUrl=null;
+  const file=$("cover").files[0];
+  if(file)coverUrl=await uploadCover(file);
 
-    function updatePreview() {
-      const url = document.getElementById("cover").value.trim();
-      const preview = document.getElementById("coverPreview");
-      if (!url) {
-        preview.innerHTML = "Cover preview appears here";
-        return;
-      }
-      preview.innerHTML = `<img src="${url}" alt="Preview" onerror="this.parentElement.innerHTML='Could not load image link';" />`;
-    }
+  const record={
+   title,
+   description:$("description").value.trim(),
+   category:$("category").value.trim(),
+   price:$("price").value.trim(),
+   selar_url:selar,
+   published:$("published").checked
+  };
+  if(coverUrl)record.cover_url=coverUrl;
 
-    function decodeBase64Utf8(base64Str) {
-      const clean = base64Str.replace(/\n/g, "");
-      const bytes = Uint8Array.from(atob(clean), c => c.charCodeAt(0));
-      return new TextDecoder("utf-8").decode(bytes);
-    }
+  let result;
+  if(id){
+   result=await client.from("books").update(record).eq("id",id);
+  }else{
+   if(!coverUrl)throw new Error("Please upload a cover image for the new ebook.");
+   result=await client.from("books").insert(record);
+  }
+  if(result.error)throw result.error;
 
-    function encodeBase64Utf8(text) {
-      const bytes = new TextEncoder().encode(text);
-      let bin = "";
-      for (let i = 0; i < bytes.length; i++) {
-        bin += String.fromCharCode(bytes[i]);
-      }
-      return btoa(bin);
-    }
+  message("formMessage","Ebook saved successfully.");
+  resetForm();
+  await loadBooks();
+ }catch(error){
+  message("formMessage",error.message||"Something went wrong.");
+ }finally{
+  save.disabled=false;
+ }
+});
 
-    async function loadBooks() {
-      if (isBusy) return;
-      const token = getToken();
-      if (!token) return;
+async function loadBooks(){
+ const {data,error}=await client.from("books")
+  .select("*").order("created_at",{ascending:false});
+ if(error){
+  message("bookList","Unable to load ebooks: "+error.message);
+  return;
+ }
+ currentBooks=data||[];
+ renderList();
+}
 
-      setBusy(true);
-      setStatus("Connecting to GitHub and loading books...");
-      try {
-        const res = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/${PATH}?t=${Date.now()}`, {
-          headers: {
-            "Authorization": `Bearer ${token}`,
-            "Accept": "application/vnd.github+json"
-          }
-        });
+function renderList(){
+ if(!currentBooks.length){
+  $("bookList").textContent="No ebooks added yet. Use the form above to add your first book.";
+  return;
+ }
+ $("bookList").innerHTML=currentBooks.map(book=>`
+  <div class="book-row">
+   <img src="${safe(httpsUrl(book.cover_url))}" alt="">
+   <div>
+    <h3>${safe(book.title)}</h3>
+    <p>${safe(book.category||"Ebook")} · ${safe(book.price||"No price entered")}</p>
+    <p>${book.published?"Published":"Unpublished"}</p>
+   </div>
+   <div class="actions">
+    <button class="btn white" data-edit="${safe(book.id)}">Edit</button>
+    <button class="btn white" data-toggle="${safe(book.id)}">${book.published?"Unpublish":"Publish"}</button>
+    <button class="btn danger" data-delete="${safe(book.id)}">Delete</button>
+   </div>
+  </div>
+ `).join("");
+}
 
-        if (res.status === 401) {
-          throw new Error("Invalid token. Check that you copied the full github_pat_... token.");
-        }
-        if (res.status === 404) {
-          throw new Error("Could not find books.json in your repository.");
-        }
-        if (!res.ok) {
-          throw new Error("GitHub error (" + res.status + "). Check token permissions.");
-        }
+$("bookList").addEventListener("click",async e=>{
+ const edit=e.target.dataset.edit;
+ const toggle=e.target.dataset.toggle;
+ const del=e.target.dataset.delete;
+ if(edit){
+  const b=currentBooks.find(x=>x.id===edit);
+  if(!b)return;
+  $("bookId").value=b.id;
+  $("title").value=b.title||"";
+  $("description").value=b.description||"";
+  $("category").value=b.category||"";
+  $("price").value=b.price||"";
+  $("selar").value=b.selar_url||"";
+  $("published").checked=!!b.published;
+  $("preview").src=b.cover_url||"";
+  $("preview").classList.toggle("hidden",!b.cover_url);
+  $("cover").value="";
+  $("formTitle").textContent="Edit ebook";
+  $("saveBtn").textContent="Update ebook";
+  $("cancelBtn").classList.remove("hidden");
+  window.scrollTo({top:0,behavior:"smooth"});
+ }
+ if(toggle){
+  const b=currentBooks.find(x=>x.id===toggle);
+  if(!b)return;
+  const {error}=await client.from("books").update({published:!b.published}).eq("id",b.id);
+  if(error){alert(error.message);return;}
+  await loadBooks();
+ }
+ if(del){
+  const b=currentBooks.find(x=>x.id===del);
+  if(!b||!confirm(`Delete "${b.title}" permanently?`))return;
+  const {error}=await client.from("books").delete().eq("id",b.id);
+  if(error){alert(error.message);return;}
+  await loadBooks();
+ }
+});
 
-        const data = await res.json();
-        fileSha = data.sha;
+function resetForm(){
+ $("bookForm").reset();
+ $("bookId").value="";
+ $("preview").classList.add("hidden");
+ $("cover").value="";
+ $("formTitle").textContent="Add a new ebook";
+ $("saveBtn").textContent="Save ebook";
+ $("cancelBtn").classList.add("hidden");
+}
+$("cancelBtn").addEventListener("click",resetForm);
 
-        const decoded = decodeBase64Utf8(data.content);
-        const parsed = JSON.parse(decoded);
-        books = Array.isArray(parsed) ? parsed : [];
-
-        renderBookList();
-        setStatus(`Connected! Loaded ${books.length} book(s) from books.json.`, "ok");
-      } catch (err) {
-        setStatus(err.message, "err");
-      } finally {
-        setBusy(false);
-      }
-    }
-
-    async function pushToGitHub(commitMessage) {
-      const token = getToken();
-      if (!token) return false;
-
-      if (!fileSha) {
-        await loadBooks();
-        if (!fileSha) return false;
-      }
-
-      setBusy(true);
-      setStatus("Saving changes to your website...");
-      try {
-        const jsonText = JSON.stringify(books, null, 2);
-        const encoded = encodeBase64Utf8(jsonText);
-
-        const res = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/${PATH}`, {
-          method: "PUT",
-          headers: {
-            "Authorization": `Bearer ${token}`,
-            "Accept": "application/vnd.github+json",
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify({
-            message: commitMessage,
-            content: encoded,
-            sha: fileSha
-          })
-        });
-
-        if (!res.ok) {
-          const errData = await res.json().catch(() => ({}));
-          throw new Error(errData.message || "Failed to save changes. Make sure Contents permission is Read and write.");
-        }
-
-        const result = await res.json();
-        fileSha = result.content.sha;
-        renderBookList();
-        setStatus("Saved! Your live store will update in 1–2 minutes.", "ok");
-        return true;
-      } catch (err) {
-        setStatus("Save error: " + err.message, "err");
-        return false;
-      } finally {
-        setBusy(false);
-      }
-    }
-
-    async function saveForm() {
-      if (isBusy) return;
-      const title = document.getElementById("title").value.trim();
-      const rawPrice = document.getElementById("price").value.trim();
-      const link = document.getElementById("link").value.trim();
-      const cover = document.getElementById("cover").value.trim();
-      const description = document.getElementById("description").value.trim();
-
-      if (!title || !rawPrice || !link) {
-        alert("Please fill in Book Title, Price, and Buy Link.");
-        return;
-      }
-
-      if (!fileSha) {
-        await loadBooks();
-        if (!fileSha) return;
-      }
-
-      const price = toUsdPrice(rawPrice);
-
-      const bookData = {
-        id: editIndex >= 0 ? books[editIndex].id : Date.now(),
-        title,
-        price,
-        cover,
-        link,
-        description
-      };
-
-      let msg = "";
-      if (editIndex >= 0) {
-        books[editIndex] = bookData;
-        msg = `Update book: ${title}`;
-      } else {
-        books.unshift(bookData);
-        msg = `Add book: ${title}`;
-      }
-
-      const ok = await pushToGitHub(msg);
-      if (ok) {
-        resetForm();
-      }
-    }
-
-    function startEdit(index) {
-      const book = books[index];
-      editIndex = index;
-
-      document.getElementById("title").value = book.title || "";
-      document.getElementById("price").value = toUsdPrice(book.price || "");
-      document.getElementById("link").value = book.link || "";
-      document.getElementById("cover").value = book.cover || "";
-      document.getElementById("description").value = book.description || "";
-      updatePreview();
-
-      document.getElementById("formHeading").textContent = "Edit eBook";
-      document.getElementById("saveBtn").textContent = "Save Book Changes";
-      document.getElementById("cancelEditBtn").style.display = "block";
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function resetForm() {
-      editIndex = -1;
-      document.getElementById("title").value = "";
-      document.getElementById("price").value = "";
-      document.getElementById("link").value = "";
-      document.getElementById("cover").value = "";
-      document.getElementById("description").value = "";
-      updatePreview();
-
-      document.getElementById("formHeading").textContent = "2. Add New eBook";
-      document.getElementById("saveBtn").textContent = "Publish Book to Store";
-      document.getElementById("cancelEditBtn").style.display = "none";
-    }
-
-    async function deleteBook(index) {
-      if (isBusy) return;
-      const target = books[index];
-      if (!confirm(`Remove "${target.title}" from your store?`)) return;
-
-      books.splice(index, 1);
-      await pushToGitHub(`Delete book: ${target.title}`);
-    }
-
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function renderBookList() {
-      const container = document.getElementById("bookList");
-      document.getElementById("bookCount").textContent = `${books.length} book${books.length === 1 ? "" : "s"}`;
-
-      if (!books.length) {
-        container.innerHTML = `<p style="color:#64748b; margin:0;">No books published yet. Fill out the form to add your first eBook!</p>`;
-        return;
-      }
-
-      container.innerHTML = books.map((book, idx) => {
-        const thumb = (book.cover || "").trim() || "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=300&q=80";
-        return `
-          <div class="book-item">
-            <img class="book-thumb" src="${escapeHtml(thumb)}" alt="" onerror="this.src='https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=300&q=80';" />
-            <div class="book-meta">
-              <h3>${escapeHtml(book.title)}</h3>
-              <div class="price-tag">${escapeHtml(toUsdPrice(book.price))}</div>
-              <p>${escapeHtml(book.description || "")}</p>
-              <div class="item-actions">
-                <button type="button" class="mini-btn edit" onclick="startEdit(${idx})">Edit</button>
-                <button type="button" class="mini-btn del" onclick="deleteBook(${idx})">Delete</button>
-              </div>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-  </script>
+client.auth.onAuthStateChange((_event,session)=>{
+ if(!session)showLogin();
+});
+checkAdmin();
+</script>
 </body>
 </html>
