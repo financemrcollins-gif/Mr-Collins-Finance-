@@ -4,1196 +4,240 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080808">
-<meta name="description" content="Mr Collins Finance - Financial education, investing, business and wealth-building ebooks.">
-<title>Mr Collins Finance | Knowledge Is Wealth</title>
-
+<meta name="description" content="Mr Collins Finance — practical financial education, money management and investing ebooks for a worldwide audience.">
+<title>Mr Collins Finance | Knowledge Builds Wealth</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
-
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
-:root {
-  --black:#090909;
-  --dark:#111111;
-  --white:#ffffff;
-  --grey:#858585;
-  --light:#f5f5f5;
-  --line:#e8e8e8;
-  --serif:'Playfair Display',serif;
-  --sans:'DM Sans',sans-serif;
-}
-
-* {
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-}
-
-html { scroll-behavior:smooth; }
-
-body {
-  font-family:var(--sans);
-  color:var(--black);
-  background:white;
-  overflow-x:hidden;
-}
-
-a { text-decoration:none; color:inherit; }
-button,input { font:inherit; }
-
-.container {
-  width:min(1200px,91%);
-  margin:auto;
-}
-
-/* NAVIGATION */
-
-header {
-  position:sticky;
-  top:0;
-  z-index:1000;
-  background:rgba(255,255,255,.97);
-  backdrop-filter:blur(15px);
-  border-bottom:1px solid #ededed;
-}
-
-.nav {
-  height:82px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-}
-
-.brand {
-  display:flex;
-  align-items:center;
-  gap:12px;
-}
-
-.brand-symbol {
-  width:43px;
-  height:43px;
-  background:#080808;
-  color:white;
-  display:grid;
-  place-items:center;
-  font-family:var(--serif);
-  font-size:19px;
-  border-radius:3px;
-}
-
-.brand-text {
-  font-weight:800;
-  font-size:15px;
-  letter-spacing:1.2px;
-}
-
-.brand-text small {
-  display:block;
-  font-size:8px;
-  letter-spacing:3px;
-  color:#888;
-  margin-top:5px;
-}
-
-.nav-links {
-  display:flex;
-  align-items:center;
-  gap:32px;
-  font-size:12px;
-  font-weight:600;
-}
-
-.nav-links a:hover { color:#888; }
-
-.nav-cta {
-  background:#080808;
-  color:white;
-  padding:13px 22px;
-}
-
-.menu-button {
-  display:none;
-  border:0;
-  background:none;
-  font-size:26px;
-  cursor:pointer;
-}
-
-/* HERO */
-
-.hero {
-  min-height:650px;
-  background:
-    linear-gradient(90deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.68) 52%,rgba(0,0,0,.22) 100%),
-    url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=2200&q=85")
-    center/cover no-repeat;
-  color:white;
-  display:flex;
-  align-items:center;
-  position:relative;
-}
-
-.hero-content {
-  padding-top:75px;
-  padding-bottom:75px;
-  max-width:760px;
-}
-
-.eyebrow {
-  font-size:10px;
-  font-weight:700;
-  letter-spacing:4px;
-  text-transform:uppercase;
-  margin-bottom:27px;
-  color:#c5c5c5;
-}
-
-.hero h1 {
-  font-family:var(--serif);
-  font-size:clamp(48px,7vw,88px);
-  line-height:1.08;
-  font-weight:600;
-  margin-bottom:25px;
-}
-
-.hero h1 span {
-  font-style:italic;
-  color:#c9c9c9;
-}
-
-.hero-description {
-  max-width:520px;
-  color:#d0d0d0;
-  font-size:15px;
-  line-height:1.9;
-  margin-bottom:35px;
-}
-
-.hero-actions {
-  display:flex;
-  gap:14px;
-  flex-wrap:wrap;
-}
-
-.button {
-  padding:16px 27px;
-  font-size:11px;
-  font-weight:800;
-  letter-spacing:1px;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  transition:.3s;
-}
-
-.button-white {
-  background:white;
-  color:black;
-}
-
-.button-white:hover {
-  background:#dcdcdc;
-  transform:translateY(-3px);
-}
-
-.button-outline {
-  border:1px solid rgba(255,255,255,.6);
-  color:white;
-}
-
-.button-outline:hover {
-  background:white;
-  color:black;
-}
-
-/* STATEMENT */
-
-.statement {
-  padding:75px 0;
-  text-align:center;
-  background:#fff;
-}
-
-.statement .eyebrow {
-  color:#777;
-  margin-bottom:17px;
-}
-
-.statement h2 {
-  font-family:var(--serif);
-  font-size:clamp(30px,4vw,48px);
-  line-height:1.35;
-  max-width:850px;
-  margin:auto;
-  font-weight:500;
-}
-
-.statement h2 span {
-  font-style:italic;
-  color:#858585;
-}
-
-/* IMAGE BANNER */
-
-.visual-banner {
-  min-height:390px;
-  display:flex;
-  align-items:center;
-  background:
-    linear-gradient(rgba(0,0,0,.58),rgba(0,0,0,.68)),
-    url("https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=2000&q=85")
-    center/cover no-repeat;
-  color:white;
-}
-
-.banner-content {
-  max-width:650px;
-  padding:65px 0;
-}
-
-.banner-content .eyebrow { color:#ddd; }
-
-.banner-content h2 {
-  font-family:var(--serif);
-  font-size:clamp(36px,5vw,59px);
-  line-height:1.2;
-  margin-bottom:20px;
-}
-
-.banner-content p {
-  color:#ddd;
-  font-size:14px;
-  line-height:1.9;
-  max-width:530px;
-}
-
-/* GENERAL SECTIONS */
-
-.section {
-  padding:95px 0;
-}
-
-.section-heading {
-  text-align:center;
-  max-width:700px;
-  margin:0 auto 48px;
-}
-
-.section-heading .eyebrow {
-  color:#777;
-  margin-bottom:14px;
-}
-
-.section-heading h2 {
-  font-family:var(--serif);
-  font-size:clamp(34px,4vw,49px);
-  font-weight:500;
-  margin-bottom:15px;
-}
-
-.section-heading p {
-  font-size:13px;
-  color:#777;
-  line-height:1.9;
-}
-
-/* BOOK STORE */
-
-.store-section { background:#f8f8f8; }
-
-.store-toolbar {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:15px;
-  margin-bottom:35px;
-  flex-wrap:wrap;
-}
-
-.search {
-  display:flex;
-  align-items:center;
-  gap:10px;
-  background:white;
-  border:1px solid #dedede;
-  padding:14px 17px;
-  width:min(370px,100%);
-}
-
-.search span {
-  font-size:20px;
-  color:#777;
-}
-
-.search input {
-  border:none;
-  outline:none;
-  width:100%;
-  font-size:12px;
-  background:transparent;
-}
-
-.book-count {
-  color:#777;
-  font-size:11px;
-}
-
-.book-grid {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:25px;
-}
-
-.book-card {
-  background:white;
-  border:1px solid #ededed;
-  transition:.3s;
-  display:flex;
-  flex-direction:column;
-}
-
-.book-card:hover {
-  transform:translateY(-7px);
-  box-shadow:0 15px 40px rgba(0,0,0,.08);
-}
-
-.book-image {
-  height:320px;
-  overflow:hidden;
-  background:#e9e9e9;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-}
-
-.book-image img {
-  width:100%;
-  height:100%;
-  object-fit:contain;
-  transition:.4s;
-}
-
-.book-card:hover .book-image img {
-  transform:scale(1.04);
-}
-
-.placeholder {
-  font-family:var(--serif);
-  font-size:42px;
-  text-align:center;
-  padding:20px;
-}
-
-.placeholder small {
-  display:block;
-  font-family:var(--sans);
-  font-size:9px;
-  letter-spacing:3px;
-  margin-top:10px;
-}
-
-.book-details {
-  padding:23px;
-  flex:1;
-  display:flex;
-  flex-direction:column;
-}
-
-.book-category {
-  font-size:9px;
-  font-weight:800;
-  letter-spacing:2px;
-  color:#888;
-  text-transform:uppercase;
-  margin-bottom:10px;
-}
-
-.book-details h3 {
-  font-family:var(--serif);
-  font-size:21px;
-  line-height:1.4;
-  margin-bottom:12px;
-}
-
-.book-details p {
-  font-size:12px;
-  line-height:1.8;
-  color:#777;
-  margin-bottom:23px;
-  flex:1;
-}
-
-.book-footer {
-  border-top:1px solid #ededed;
-  padding-top:18px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-}
-
-.price {
-  font-weight:800;
-  font-size:16px;
-}
-
-.buy-link {
-  background:#090909;
-  color:white;
-  padding:12px 17px;
-  font-size:10px;
-  font-weight:800;
-  letter-spacing:1px;
-}
-
-.buy-link:hover {
-  background:#555;
-}
-
-.empty-state {
-  grid-column:1/-1;
-  padding:65px 20px;
-  text-align:center;
-  border:1px solid #ddd;
-  background:white;
-}
-
-.empty-state h3 {
-  font-family:var(--serif);
-  font-size:25px;
-  margin-bottom:12px;
-}
-
-.empty-state p {
-  font-size:12px;
-  color:#777;
-}
-
-/* ABOUT */
-
-.about-section {
-  background:white;
-}
-
-.about-grid {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  align-items:center;
-  gap:65px;
-}
-
-.about-image {
-  min-height:470px;
-  background:
-    url("https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1100&q=85")
-    center/cover no-repeat;
-}
-
-.about-content .eyebrow {
-  color:#777;
-  margin-bottom:16px;
-}
-
-.about-content h2 {
-  font-family:var(--serif);
-  font-size:clamp(34px,4vw,49px);
-  line-height:1.2;
-  font-weight:500;
-  margin-bottom:23px;
-}
-
-.about-content p {
-  font-size:13px;
-  color:#777;
-  line-height:2;
-  margin-bottom:17px;
-}
-
-.about-link {
-  display:inline-block;
-  margin-top:15px;
-  border-bottom:1px solid black;
-  padding-bottom:8px;
-  font-size:11px;
-  font-weight:800;
-  letter-spacing:1px;
-}
-
-/* VALUES */
-
-.values-section {
-  background:#101010;
-  color:white;
-  padding:75px 0;
-}
-
-.values-grid {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:35px;
-}
-
-.value {
-  border-top:1px solid #444;
-  padding-top:23px;
-}
-
-.value-number {
-  font-family:var(--serif);
-  color:#999;
-  font-size:28px;
-}
-
-.value h3 {
-  font-family:var(--serif);
-  font-size:22px;
-  margin:13px 0;
-}
-
-.value p {
-  color:#aaa;
-  font-size:12px;
-  line-height:1.9;
-}
-
-/* FINAL CTA */
-
-.final-cta {
-  padding:100px 0;
-  text-align:center;
-  color:white;
-  background:
-    linear-gradient(rgba(0,0,0,.72),rgba(0,0,0,.8)),
-    url("https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=2000&q=85")
-    center/cover no-repeat;
-}
-
-.final-cta h2 {
-  font-family:var(--serif);
-  font-size:clamp(36px,5vw,58px);
-  font-weight:500;
-  margin-bottom:17px;
-}
-
-.final-cta p {
-  color:#ddd;
-  font-size:13px;
-  margin-bottom:30px;
-}
-
-/* FOOTER */
-
-footer {
-  background:#080808;
-  color:white;
-  padding:55px 0 25px;
-}
-
-.footer-top {
-  display:flex;
-  justify-content:space-between;
-  flex-wrap:wrap;
-  gap:35px;
-  padding-bottom:40px;
-}
-
-.footer-description {
-  max-width:340px;
-  font-size:12px;
-  color:#999;
-  line-height:1.9;
-  margin-top:15px;
-}
-
-.footer-links {
-  display:flex;
-  flex-wrap:wrap;
-  gap:25px;
-  font-size:11px;
-  color:#ccc;
-}
-
-.footer-links a:hover { color:white; }
-
-.footer-bottom {
-  border-top:1px solid #333;
-  padding-top:23px;
-  text-align:center;
-  font-size:10px;
-  color:#888;
-  line-height:2;
-}
-
-/* RESPONSIVE */
-
-@media(max-width:850px) {
-  .nav-links {
-    display:none;
-    position:absolute;
-    top:82px;
-    left:0;
-    right:0;
-    background:white;
-    padding:25px;
-    flex-direction:column;
-    align-items:stretch;
-    gap:22px;
-    border-bottom:1px solid #ddd;
-  }
-
-  .nav-links.show { display:flex; }
-
-  .menu-button { display:block; }
-
-  .hero { min-height:590px; }
-
-  .book-grid { grid-template-columns:repeat(2,1fr); }
-
-  .about-grid { gap:35px; }
-}
-
-@media(max-width:600px) {
-  .nav { height:72px; }
-
-  .brand-text { font-size:12px; }
-
-  .nav-links { top:72px; }
-
-  .hero {
-    min-height:610px;
-    background-position:60% center;
-  }
-
-  .hero-content { padding:65px 0; }
-
-  .hero h1 { font-size:48px; }
-
-  .hero-description { font-size:13px; }
-
-  .button { padding:15px 19px; }
-
-  .statement { padding:60px 0; }
-
-  .section { padding:65px 0; }
-
-  .book-grid { grid-template-columns:1fr; }
-
-  .book-image { height:330px; }
-
-  .about-grid { grid-template-columns:1fr; }
-
-  .about-image { min-height:330px; }
-
-  .values-grid { grid-template-columns:1fr; gap:35px; }
-
-  .footer-top { flex-direction:column; }
-
-  .footer-links { gap:17px; }
-}
+:root{--black:#101010;--dark:#191919;--white:#fff;--grey:#aaa;--light:#f3f3f1;--line:#dededb}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'DM Sans',sans-serif;color:var(--black);background:#fff}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+.wrap{width:min(1160px,90%);margin:auto}
+header{height:82px;display:flex;align-items:center;justify-content:space-between;background:#fff;padding:0 5%;position:relative;z-index:10;border-bottom:1px solid #eee}
+.logo{font-family:'Playfair Display',serif;font-size:23px;font-weight:700;letter-spacing:-.7px}
+.logo span{display:block;font:9px 'DM Sans',sans-serif;letter-spacing:4px;margin-top:3px}
+nav{display:flex;gap:30px;align-items:center;font-size:13px}
+nav a:hover{opacity:.55}
+.nav-btn,.btn{display:inline-block;background:#111;color:#fff;padding:14px 23px;font-size:12px;letter-spacing:1px;text-transform:uppercase;border:1px solid #111;cursor:pointer;transition:.2s}
+.nav-btn:hover,.btn:hover{background:#fff;color:#111}
+.menu{display:none;background:none;border:0;font-size:25px}
+.hero{min-height:650px;display:flex;align-items:center;color:#fff;background:linear-gradient(90deg,rgba(0,0,0,.82),rgba(0,0,0,.2)),url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=2000&q=85') center/cover}
+.hero-content{max-width:690px;padding:100px 0}
+.eyebrow{text-transform:uppercase;letter-spacing:4px;font-size:10px;font-weight:600}
+h1,h2,h3{font-family:'Playfair Display',serif;font-weight:500}
+.hero h1{font-size:clamp(48px,7vw,83px);line-height:1.08;margin:24px 0}
+.hero p{font-size:16px;line-height:1.9;color:#e2e2e2;max-width:510px;margin-bottom:32px}
+.btn.light{background:#fff;color:#111;border-color:#fff}
+.btn.light:hover{background:transparent;color:#fff}
+.section{padding:100px 0}
+.section-head{text-align:center;max-width:670px;margin:0 auto 48px}
+.section-head h2{font-size:clamp(34px,5vw,50px);margin:14px 0}
+.section-head p{color:#777;line-height:1.8;font-size:14px}
+.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center}
+.intro-photo{height:470px;background:url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1100&q=85') center/cover}
+.intro-copy h2{font-size:48px;line-height:1.15;margin:18px 0}
+.intro-copy p{color:#777;line-height:1.9;font-size:14px}
+.band{height:330px;background:linear-gradient(90deg,rgba(0,0,0,.65),rgba(0,0,0,.2)),url('https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1800&q=85') center/cover;display:flex;align-items:center;color:#fff}
+.band h2{font-size:clamp(35px,5vw,55px);max-width:650px;margin:15px 0}
+.shop{background:var(--light)}
+.filters{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:35px}
+.filters input{width:min(390px,100%);padding:14px 17px;border:1px solid #ddd;background:#fff;outline:none}
+.book-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+.book{background:#fff;border:1px solid #e8e8e6;display:flex;flex-direction:column;min-width:0}
+.cover{height:330px;background:#e7e7e7;overflow:hidden}
+.cover img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.book:hover .cover img{transform:scale(1.04)}
+.book-info{padding:24px;display:flex;flex-direction:column;flex:1}
+.category{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#888}
+.book h3{font-size:25px;line-height:1.25;margin:12px 0}
+.book p{font-size:13px;line-height:1.8;color:#777;flex:1}
+.price{font-weight:700;margin:14px 0 20px;font-size:16px}
+.book .btn{text-align:center}
+.empty{grid-column:1/-1;text-align:center;padding:50px;color:#777}
+.about{display:grid;grid-template-columns:1fr 1fr;min-height:480px}
+.about-photo{background:url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=85') center/cover}
+.about-copy{background:#171717;color:#fff;padding:75px clamp(30px,7vw,100px);display:flex;flex-direction:column;justify-content:center}
+.about-copy h2{font-size:48px;margin:18px 0}
+.about-copy p{font-size:14px;line-height:1.9;color:#bbb}
+.cta{padding:100px 20px;text-align:center;color:#fff;background:linear-gradient(rgba(0,0,0,.78),rgba(0,0,0,.78)),url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1800&q=85') center/cover}
+.cta h2{font-size:clamp(36px,5vw,55px);margin:15px auto;max-width:700px}
+.cta p{color:#ddd;font-size:14px;line-height:1.8}
+footer{background:#101010;color:#fff;padding:50px 5%}
+.footer-inner{display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap;align-items:center}
+footer p,footer a{color:#aaa;font-size:12px}
+.status{text-align:center;color:#777;font-size:13px;padding:20px}
+@media(max-width:760px){
+ header{height:72px}.menu{display:block}
+ nav{display:none;position:absolute;top:71px;left:0;width:100%;background:#fff;padding:25px;flex-direction:column;align-items:flex-start;border-bottom:1px solid #eee}
+ nav.open{display:flex}
+ .hero{min-height:590px}.hero-content{padding:80px 0}
+ .section{padding:70px 0}.intro-grid,.about{grid-template-columns:1fr}
+ .intro-photo{height:330px}.intro-copy h2,.about-copy h2{font-size:39px}
+ .book-grid{grid-template-columns:1fr 1fr;gap:14px}
+ .cover{height:230px}.book-info{padding:15px}.book h3{font-size:20px}
+ .about-photo{height:300px}.about-copy{padding:55px 8%}
+}
+@media(max-width:430px){.book-grid{grid-template-columns:1fr}.cover{height:350px}}
 </style>
 </head>
-
 <body>
-
 <header>
-  <div class="container nav">
-
-    <a href="#home" class="brand">
-      <div class="brand-symbol">MC</div>
-      <div class="brand-text">
-        MR COLLINS FINANCE
-        <small>FINANCIAL KNOWLEDGE</small>
-      </div>
-    </a>
-
-    <nav class="nav-links" id="navLinks">
-      <a href="#home">Home</a>
-      <a href="#books">Our Library</a>
-      <a href="#about">About Us</a>
-      <a href="#contact">Contact</a>
-      <a href="#books" class="nav-cta">EXPLORE BOOKS →</a>
-    </nav>
-
-    <button class="menu-button" id="menuButton" aria-label="Open menu">☰</button>
-
-  </div>
+ <a class="logo" href="#">MR COLLINS<span>FINANCE</span></a>
+ <button class="menu" id="menuBtn" aria-label="Open menu">☰</button>
+ <nav id="nav">
+  <a href="#home">Home</a><a href="#about">About</a><a href="#shop">Ebook Library</a><a href="#contact">Contact</a>
+  <a class="nav-btn" href="#shop">Explore Books</a>
+ </nav>
 </header>
 
 <main>
-
-<!-- HERO -->
-
 <section class="hero" id="home">
-  <div class="container">
-    <div class="hero-content">
-
-      <div class="eyebrow">WELCOME TO MR COLLINS FINANCE</div>
-
-      <h1>
-        Build Your Mind.<br>
-        Understand Money.<br>
-        <span>Shape Your Future.</span>
-      </h1>
-
-      <p class="hero-description">
-        Explore a world of financial knowledge through carefully
-        created digital books. Discover investing, personal finance,
-        business and the principles of building wealth.
-      </p>
-
-      <div class="hero-actions">
-        <a href="#books" class="button button-white">EXPLORE OUR LIBRARY →</a>
-        <a href="#about" class="button button-outline">DISCOVER OUR STORY</a>
-      </div>
-
-    </div>
-  </div>
+ <div class="wrap hero-content">
+  <div class="eyebrow">Financial knowledge for a changing world</div>
+  <h1>Build a better relationship with money.</h1>
+  <p>Discover practical guides to personal finance, investing, money management and building a stronger financial future — wherever you are in the world.</p>
+  <a class="btn light" href="#shop">Explore the ebook library</a>
+ </div>
 </section>
 
-<!-- INTRODUCTION -->
-
-<section class="statement">
-  <div class="container">
-    <div class="eyebrow">KNOWLEDGE IS AN ASSET</div>
-
-    <h2>
-      Your financial future begins with what
-      <span>you choose to learn today.</span>
-    </h2>
+<section class="section">
+ <div class="wrap intro-grid">
+  <div class="intro-photo" role="img" aria-label="Professional workspace"></div>
+  <div class="intro-copy">
+   <div class="eyebrow">Knowledge. Clarity. Progress.</div>
+   <h2>Financial education made practical.</h2>
+   <p>Money decisions shape everyday life. Our goal is to make financial knowledge easier to understand and apply, with straightforward educational resources designed for readers at different stages of their journey.</p>
+   <p>Explore ideas, learn at your own pace and take informed steps towards your financial goals.</p>
+   <a class="btn" href="#shop">Discover our books</a>
   </div>
+ </div>
 </section>
 
-<!-- PHOTO BANNER -->
-
-<section class="visual-banner">
-  <div class="container">
-    <div class="banner-content">
-
-      <div class="eyebrow">THE POWER OF FINANCIAL EDUCATION</div>
-
-      <h2>Think Beyond Today. Build For Tomorrow.</h2>
-
-      <p>
-        The world of money is constantly changing. Equip yourself
-        with knowledge that helps you understand financial decisions,
-        explore opportunities and think about the future.
-      </p>
-
-    </div>
-  </div>
+<section class="band">
+ <div class="wrap">
+  <div class="eyebrow">Your next chapter starts here</div>
+  <h2>Make knowledge one of your most valuable investments.</h2>
+ </div>
 </section>
 
-<!-- BOOK STORE -->
-
-<section class="section store-section" id="books">
-  <div class="container">
-
-    <div class="section-heading">
-      <div class="eyebrow">THE DIGITAL LIBRARY</div>
-      <h2>Explore Our Collection</h2>
-      <p>
-        Discover digital books created to make financial knowledge
-        easier to understand and put into practice.
-      </p>
-    </div>
-
-    <div class="store-toolbar">
-
-      <div class="search">
-        <span>⌕</span>
-        <input id="bookSearch" type="search"
-          placeholder="Search books, business, investing...">
-      </div>
-
-      <div class="book-count" id="bookCount">
-        Explore our digital library
-      </div>
-
-    </div>
-
-    <div class="book-grid" id="bookGrid">
-
-      <div class="empty-state">
-        <h3>Our Library</h3>
-        <p>Loading available eBooks...</p>
-      </div>
-
-    </div>
-
+<section class="section shop" id="shop">
+ <div class="wrap">
+  <div class="section-head">
+   <div class="eyebrow">The ebook collection</div>
+   <h2>Explore the library.</h2>
+   <p>Browse practical digital guides created to help you understand money, explore opportunities and make more informed financial decisions.</p>
   </div>
+  <div class="filters">
+   <input id="searchBooks" type="search" placeholder="Search titles or topics..." aria-label="Search ebooks">
+  </div>
+  <div class="book-grid" id="bookGrid">
+   <div class="empty">Loading the ebook collection...</div>
+  </div>
+  <div class="status" id="loadStatus" aria-live="polite"></div>
+ </div>
 </section>
 
-<!-- ABOUT -->
-
-<section class="section about-section" id="about">
-  <div class="container about-grid">
-
-    <div class="about-image"></div>
-
-    <div class="about-content">
-
-      <div class="eyebrow">ABOUT MR COLLINS FINANCE</div>
-
-      <h2>Knowledge That Opens New Financial Possibilities.</h2>
-
-      <p>
-        Mr Collins Finance is a financial education brand focused
-        on helping people understand money, business, investing
-        and wealth-building.
-      </p>
-
-      <p>
-        Through digital publications and educational resources,
-        we aim to make important financial concepts accessible
-        to readers around the world.
-      </p>
-
-      <p>
-        Our goal is simple: make learning about finance easier,
-        more practical and more accessible, wherever you are.
-      </p>
-
-      <a href="#books" class="about-link">EXPLORE OUR PUBLICATIONS →</a>
-
-    </div>
-
-  </div>
+<section class="about" id="about">
+ <div class="about-photo" role="img" aria-label="Modern professional office"></div>
+ <div class="about-copy">
+  <div class="eyebrow">About Mr Collins Finance</div>
+  <h2>Helping you understand the world of money.</h2>
+  <p>Mr Collins Finance is a financial education brand focused on making useful money knowledge accessible to a worldwide audience.</p>
+  <p>Our ebooks cover topics including personal finance, saving, investing, money mindset and practical ways to explore financial opportunities.</p>
+  <a class="btn light" href="#shop">Explore our resources</a>
+ </div>
 </section>
 
-<!-- VALUES -->
-
-<section class="values-section">
-  <div class="container">
-
-    <div class="values-grid">
-
-      <div class="value">
-        <div class="value-number">01</div>
-        <h3>Learn</h3>
-        <p>
-          Explore financial concepts through accessible,
-          carefully prepared educational resources.
-        </p>
-      </div>
-
-      <div class="value">
-        <div class="value-number">02</div>
-        <h3>Understand</h3>
-        <p>
-          Build a clearer understanding of money,
-          investing and business opportunities.
-        </p>
-      </div>
-
-      <div class="value">
-        <div class="value-number">03</div>
-        <h3>Grow</h3>
-        <p>
-          Use knowledge to approach your financial
-          decisions with greater confidence.
-        </p>
-      </div>
-
-    </div>
-  </div>
+<section class="cta" id="contact">
+ <div class="eyebrow">Keep learning. Keep growing.</div>
+ <h2>Your financial learning journey begins with knowledge.</h2>
+ <p>Explore the collection and find a guide that matches your interests.</p>
+ <a class="btn light" href="#shop">Browse ebooks</a>
 </section>
-
-<!-- FINAL CTA -->
-
-<section class="final-cta" id="contact">
-  <div class="container">
-
-    <div class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</div>
-
-    <h2>Make Knowledge Your Advantage.</h2>
-
-    <p>
-      Discover your next read and take another step
-      towards understanding your financial future.
-    </p>
-
-    <a href="#books" class="button button-white">BROWSE THE LIBRARY →</a>
-
-  </div>
-</section>
-
 </main>
 
-<!-- FOOTER -->
-
 <footer>
-  <div class="container">
-
-    <div class="footer-top">
-
-      <div>
-        <a href="#home" class="brand">
-          <div class="brand-symbol">MC</div>
-          <div class="brand-text" style="color:white">
-            MR COLLINS FINANCE
-            <small style="color:#999">FINANCIAL KNOWLEDGE</small>
-          </div>
-        </a>
-
-        <p class="footer-description">
-          A world of financial knowledge, digital publications
-          and educational resources designed to help people
-          understand money and explore new possibilities.
-        </p>
-      </div>
-
-      <div class="footer-links">
-        <a href="#home">Home</a>
-        <a href="#books">Our Library</a>
-        <a href="#about">About Us</a>
-        <a href="#contact">Contact</a>
-      </div>
-
-    </div>
-
-    <div class="footer-bottom">
-      © <span id="year"></span> Mr Collins Finance. All Rights Reserved.
-      <br>
-      Educational content only. Not individualized financial advice.
-    </div>
-
-  </div>
+ <div class="footer-inner">
+  <div class="logo">MR COLLINS<span>FINANCE</span></div>
+  <p>Financial education for a worldwide audience.</p>
+  <a href="#home">Back to top ↑</a>
+ </div>
+ <p style="margin-top:35px">© <span id="year"></span> Mr Collins Finance. All rights reserved.</p>
+ <p>Educational content only. This website does not provide individual financial, legal or tax advice.</p>
 </footer>
 
 <script>
-
-// ======================================
-// SUPABASE SETTINGS
-// ======================================
-
-const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
-const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
-
-let db = null;
-let allBooks = [];
+const SUPABASE_URL = "https://ziwyofegtwhfjopvosia.supabase.co";
+const SUPABASE_KEY = "sb_publishable_agUeSYpRMOOmXCqHhMIvhw_v6hX7V5h";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 const grid = document.getElementById("bookGrid");
-const search = document.getElementById("bookSearch");
-const count = document.getElementById("bookCount");
+const statusText = document.getElementById("loadStatus");
+let books = [];
 
-// ======================================
-// MOBILE NAVIGATION
-// ======================================
-
-document.getElementById("menuButton").addEventListener("click", () => {
-  document.getElementById("navLinks").classList.toggle("show");
-});
-
-document.querySelectorAll(".nav-links a").forEach(link => {
-  link.addEventListener("click", () => {
-    document.getElementById("navLinks").classList.remove("show");
-  });
-});
-
-// ======================================
-// FOOTER YEAR
-// ======================================
-
-document.getElementById("year").textContent = new Date().getFullYear();
-
-// ======================================
-// SAFE HTML
-// ======================================
-
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
-  })[char]);
+function safeText(value) {
+ return String(value ?? "").replace(/[&<>"']/g, c => ({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+ }[c]));
 }
-
-function safeURL(value) {
-  if (!value) return "";
-
-  try {
-    const url = new URL(value);
-
-    if (url.protocol !== "https:") return "";
-
-    return url.href;
-  } catch {
-    return "";
-  }
+function validHttps(value) {
+ try { const u = new URL(value); return u.protocol === "https:" ? u.href : ""; }
+ catch { return ""; }
 }
-
-// ======================================
-// LOAD BOOKS
-// ======================================
-
+function renderBooks(list) {
+ if (!list.length) {
+  grid.innerHTML = '<div class="empty">No ebooks are available yet. Please check back soon.</div>';
+  return;
+ }
+ grid.innerHTML = list.map(book => {
+  const image = validHttps(book.cover_url);
+  const link = validHttps(book.selar_url);
+  return `<article class="book">
+   <div class="cover">${image ? `<img src="${safeText(image)}" alt="${safeText(book.title)} cover" loading="lazy">` : ""}</div>
+   <div class="book-info">
+    <div class="category">${safeText(book.category || "Ebook")}</div>
+    <h3>${safeText(book.title)}</h3>
+    <p>${safeText(book.description || "")}</p>
+    <div class="price">${safeText(book.price || "")}</div>
+    ${link ? `<a class="btn" href="${safeText(link)}" target="_blank" rel="noopener noreferrer">Buy Now</a>` : '<span class="status">Purchase link coming soon</span>'}
+   </div>
+  </article>`;
+ }).join("");
+}
 async function loadBooks() {
-
-  if (
-    !SUPABASE_URL.startsWith("https://") ||
-    SUPABASE_ANON_KEY === "YOUR_SUPABASE_ANON_KEY"
-  ) {
-    grid.innerHTML = `
-      <div class="empty-state">
-        <h3>Your Digital Library Is Being Prepared</h3>
-        <p>Our eBook collection will appear here once the database is connected.</p>
-      </div>
-    `;
-    count.textContent = "Library coming soon";
-    return;
-  }
-
-  try {
-
-    db = window.supabase.createClient(
-      SUPABASE_URL,
-      SUPABASE_ANON_KEY
-    );
-
-    const { data, error } = await db
-      .from("books")
-      .select("*")
-      .eq("published", true)
-      .order("created_at", { ascending:false });
-
-    if (error) throw error;
-
-    allBooks = data || [];
-    showBooks(allBooks);
-
-  } catch(error) {
-
-    console.error("Book loading error:", error);
-
-    grid.innerHTML = `
-      <div class="empty-state">
-        <h3>Unable To Load The Library</h3>
-        <p>Please check back shortly.</p>
-      </div>
-    `;
-
-    count.textContent = "Please try again later";
-  }
+ const {data, error} = await db.from("books")
+  .select("id,title,description,category,price,cover_url,selar_url,created_at")
+  .eq("published", true)
+  .order("created_at", {ascending:false});
+ if (error) {
+  grid.innerHTML = '<div class="empty">We could not load the ebook collection right now. Please try again later.</div>';
+  statusText.textContent = "Please check your connection and try again.";
+  console.error(error);
+  return;
+ }
+ books = data || [];
+ renderBooks(books);
+ statusText.textContent = books.length ? `${books.length} ebook${books.length===1?"":"s"} available` : "";
 }
-
-// ======================================
-// DISPLAY BOOKS
-// ======================================
-
-function showBooks(books) {
-
-  if (!books.length) {
-
-    grid.innerHTML = `
-      <div class="empty-state">
-        <h3>Something Worth Reading Is Coming.</h3>
-        <p>Our new digital publications will be available here soon.</p>
-      </div>
-    `;
-
-    count.textContent = "No published eBooks yet";
-    return;
-  }
-
-  count.textContent =
-    `${books.length} publication${books.length === 1 ? "" : "s"} available`;
-
-  grid.innerHTML = books.map(book => {
-
-    const title = escapeHTML(book.title || "Untitled eBook");
-    const description = escapeHTML(book.description || "");
-    const category = escapeHTML(book.category || "Digital Publication");
-    const cover = safeURL(book.cover_url);
-    const selar = safeURL(book.selar_url);
-    const price = escapeHTML(book.price || "View on Selar");
-
-    return `
-      <article class="book-card">
-
-        <div class="book-image">
-
-          ${
-            cover
-            ? `<img src="${escapeHTML(cover)}"
-                    alt="${title}"
-                    loading="lazy"
-                    onerror="this.style.display='none'">`
-            : `<div class="placeholder">
-                 MC
-                 <small>MR COLLINS FINANCE</small>
-               </div>`
-          }
-
-        </div>
-
-        <div class="book-details">
-
-          <div class="book-category">${category}</div>
-
-          <h3>${title}</h3>
-
-          <p>${description}</p>
-
-          <div class="book-footer">
-
-            <div class="price">${price}</div>
-
-            ${
-              selar
-              ? `<a href="${escapeHTML(selar)}"
-                    class="buy-link"
-                    target="_blank"
-                    rel="noopener noreferrer">
-                    BUY NOW →
-                 </a>`
-              : `<span class="buy-link" style="opacity:.5">
-                   COMING SOON
-                 </span>`
-            }
-
-          </div>
-
-        </div>
-
-      </article>
-    `;
-
-  }).join("");
-}
-
-// ======================================
-// SEARCH
-// ======================================
-
-search.addEventListener("input", function() {
-
-  const query = this.value.toLowerCase().trim();
-
-  const filtered = allBooks.filter(book => {
-
-    return [
-      book.title,
-      book.description,
-      book.category
-    ].some(value => String(value || "").toLowerCase().includes(query));
-
-  });
-
-  showBooks(filtered);
+document.getElementById("searchBooks").addEventListener("input", e => {
+ const term = e.target.value.toLowerCase().trim();
+ renderBooks(books.filter(b =>
+  `${b.title || ""} ${b.description || ""} ${b.category || ""}`.toLowerCase().includes(term)
+ ));
 });
-
-// ======================================
-// START
-// ======================================
-
+document.getElementById("menuBtn").addEventListener("click", () => {
+ document.getElementById("nav").classList.toggle("open");
+});
+document.querySelectorAll("#nav a").forEach(a => a.addEventListener("click", () => {
+ document.getElementById("nav").classList.remove("open");
+}));
+document.getElementById("year").textContent = new Date().getFullYear();
 loadBooks();
-
 </script>
-
 </body>
 </html>
