@@ -3,290 +3,613 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Admin | MR COLLINS FINANCE</title>
+  <title>Store Admin | Mr Collins Finance</title>
   <style>
     :root {
-      --bg-dark: #071f17;
-      --bg-card: #0d3125;
-      --gold: #d4af37;
-      --text-light: #f8faf9;
-      --text-muted: #b7ccc3;
-      --danger: #d9534f;
+      --bg-page: #f8fafc;
+      --bg-white: #ffffff;
+      --text-dark: #0f172a;
+      --text-body: #475569;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --danger: #dc2626;
+      --success: #16a34a;
+      --border: #e2e8f0;
+      --shadow: 0 8px 20px -4px rgba(15, 23, 42, 0.06);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg-dark);
-      color: var(--text-light);
-      padding: 1.2rem;
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-dark);
+      line-height: 1.5;
     }
-    .wrap { max-width: 600px; margin: 0 auto; }
-    h1 { color: var(--gold); font-size: 1.4rem; margin-bottom: 1rem; text-align: center; }
-    .card {
-      background: var(--bg-card);
-      border: 1px solid #1d5240;
-      border-radius: 14px;
-      padding: 1.2rem;
-      margin-bottom: 1.25rem;
+
+    /* Top Bar */
+    .topbar {
+      background: var(--bg-white);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
     }
-    label { display: block; font-size: 0.88rem; color: var(--gold); margin: 0.85rem 0 0.35rem; font-weight: 600; }
-    input, select, textarea {
-      width: 100%;
-      padding: 0.75rem;
-      border-radius: 8px;
-      border: 1px solid #266953;
-      background: #061812;
-      color: var(--text-light);
-      font-size: 0.95rem;
-    }
-    textarea { min-height: 90px; resize: vertical; }
-    button {
-      width: 100%;
-      margin-top: 1.1rem;
-      padding: 0.85rem;
-      border: none;
-      border-radius: 10px;
-      background: var(--gold);
-      color: #071f17;
-      font-weight: 800;
-      font-size: 1rem;
-      cursor: pointer;
-    }
-    button:disabled { opacity: 0.6; cursor: not-allowed; }
-    .status {
-      margin-top: 0.9rem;
-      font-size: 0.9rem;
-      text-align: center;
-      color: var(--gold);
-    }
-    .book-item {
+
+    .topbar-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 14px 20px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 0.75rem;
-      padding: 0.75rem 0;
-      border-bottom: 1px solid #1a4a39;
+      gap: 12px;
     }
-    .book-item:last-child { border-bottom: none; }
-    .del-btn {
-      width: auto;
-      margin: 0;
-      padding: 0.45rem 0.8rem;
-      background: var(--danger);
-      color: #fff;
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--text-dark);
+    }
+
+    .brand span {
+      color: var(--primary);
+    }
+
+    .store-link {
+      text-decoration: none;
+      background: #eff6ff;
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 28px 20px 60px;
+    }
+
+    .page-title {
+      margin: 0 0 6px;
+      font-size: 1.6rem;
+      font-weight: 800;
+    }
+
+    .page-subtitle {
+      margin: 0 0 24px;
+      color: var(--text-body);
+      font-size: 0.95rem;
+    }
+
+    /* Layout Grid */
+    .admin-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 820px) {
+      .admin-grid {
+        grid-template-columns: 1.05fr 0.95fr;
+        align-items: start;
+      }
+    }
+
+    .card {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .card h2 {
+      margin: 0 0 14px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 6px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      margin-bottom: 14px;
+      background: #ffffff;
+      color: var(--text-dark);
+      outline: none;
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-block;
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 8px;
+      border: none;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-dark {
+      background: var(--text-dark);
+      color: #ffffff;
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--text-body);
+      border: 1px solid var(--border);
+      margin-top: 8px;
+    }
+
+    /* Status Box */
+    .status-box {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      background: #f1f5f9;
+      color: var(--text-body);
+    }
+
+    .status-box.ok {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .status-box.err {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    /* Live Cover Preview */
+    .cover-preview {
+      width: 100%;
+      height: 150px;
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      margin-bottom: 14px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f8fafc;
+      color: #94a3b8;
+      font-size: 0.85rem;
+    }
+
+    .cover-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Book List Items */
+    .book-item {
+      display: flex;
+      gap: 12px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+      align-items: flex-start;
+    }
+
+    .book-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .book-thumb {
+      width: 64px;
+      height: 80px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: #e2e8f0;
+      flex-shrink: 0;
+    }
+
+    .book-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .book-meta h3 {
+      margin: 0 0 4px;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .book-meta .price-tag {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .book-meta p {
+      margin: 0 0 8px;
+      font-size: 0.85rem;
+      color: var(--text-body);
+    }
+
+    .item-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .mini-btn {
+      padding: 6px 12px;
       font-size: 0.8rem;
+      font-weight: 600;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      cursor: pointer;
+    }
+
+    .mini-btn.edit {
+      color: var(--primary);
+      border-color: #bfdbfe;
+      background: #eff6ff;
+    }
+
+    .mini-btn.del {
+      color: var(--danger);
+      border-color: #fecaca;
+      background: #fef2f2;
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <h1>MR COLLINS FINANCE — Admin</h1>
 
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">MR COLLINS <span>ADMIN</span></div>
+      <a href="./index.html" target="_blank" class="store-link">Open Live Store &rarr;</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 class="page-title">eBook Store Manager</h1>
+    <p class="page-subtitle">Add, edit, or remove eBooks here. Changes save to <strong>books.json</strong> and update your live store automatically.</p>
+
+    <!-- Step 1: Connect Token -->
     <div class="card">
-      <label for="token">GitHub Access Token (Saved on this device)</label>
-      <input type="password" id="token" placeholder="Paste your GitHub token here" />
+      <h2>1. Connect Your GitHub Token</h2>
+      <label for="token">Personal Access Token (Fine-Grained)</label>
+      <input type="password" id="token" placeholder="Paste your github_pat_... token here" />
+      <button type="button" class="btn btn-dark" onclick="loadBooks()">Connect &amp; Load Books</button>
+      <div id="status" class="status-box">Paste your token above and tap "Connect &amp; Load Books" to start.</div>
     </div>
 
-    <div class="card">
-      <h2 style="font-size:1.1rem; margin-bottom:0.5rem;">Add New eBook</h2>
+    <div class="admin-grid">
+      <!-- Step 2: Add / Edit Book Form -->
+      <div class="card">
+        <h2 id="formHeading">2. Add New eBook</h2>
 
-      <label for="coverFile">Upload eBook Cover Image</label>
-      <input type="file" id="coverFile" accept="image/*" />
+        <label for="title">Book Title *</label>
+        <input type="text" id="title" placeholder="e.g. The Complete Guide to Investing" />
 
-      <label for="title">eBook Title</label>
-      <input type="text" id="title" placeholder="e.g. The Complete Guide to Investing" />
+        <div class="row-2">
+          <div>
+            <label for="price">Price *</label>
+            <input type="text" id="price" placeholder="e.g. ₦5,000 or $10" />
+          </div>
+          <div>
+            <label for="link">Buy / Checkout Link *</label>
+            <input type="url" id="link" placeholder="https://selar.com/..." />
+          </div>
+        </div>
 
-      <label for="category">Category</label>
-      <select id="category">
-        <option value="Investing">Investing</option>
-        <option value="Saving & Budgeting">Saving & Budgeting</option>
-        <option value="Real Estate">Real Estate</option>
-        <option value="Cryptocurrency">Cryptocurrency</option>
-        <option value="Personal Finance">Personal Finance</option>
-      </select>
+        <label for="cover">Cover Image Link (URL)</label>
+        <input type="url" id="cover" placeholder="https://..." oninput="updatePreview()" />
 
-      <label for="description">Short eBook Details</label>
-      <textarea id="description" placeholder="Brief summary of what readers will learn..."></textarea>
+        <div class="cover-preview" id="coverPreview">Cover preview appears here</div>
 
-      <label for="selarLink">Selar Buy Link</label>
-      <input type="url" id="selarLink" placeholder="https://selar.com/..." />
+        <label for="description">Book Description *</label>
+        <textarea id="description" rows="4" placeholder="Write a clear summary of what readers will learn..."></textarea>
 
-      <button id="publishBtn" onclick="publishBook()">Publish eBook to Website</button>
-      <div class="status" id="status"></div>
+        <button type="button" class="btn btn-primary" id="saveBtn" onclick="saveForm()">Publish Book to Store</button>
+        <button type="button" class="btn btn-outline" id="cancelEditBtn" style="display:none;" onclick="resetForm()">Cancel Editing</button>
+      </div>
+
+      <!-- Step 3: Live List of Books in Store -->
+      <div class="card">
+        <h2>
+          <span>3. Books in Your Store</span>
+          <span id="bookCount" style="font-size:0.85rem; color:#2563eb;">0 books</span>
+        </h2>
+        <div id="bookList">Connect your token above to view and manage your books.</div>
+      </div>
     </div>
-
-    <div class="card">
-      <h2 style="font-size:1.1rem; margin-bottom:0.5rem;">Published eBooks</h2>
-      <div id="existingBooks">Loading...</div>
-    </div>
-  </div>
+  </main>
 
   <script>
-    const OWNER = 'financemrcollins-gif';
-    const REPO = 'Mr-Collins-Finance-';
-    const tokenInput = document.getElementById('token');
-    tokenInput.value = localStorage.getItem('gh_token') || '';
-    tokenInput.addEventListener('input', () => localStorage.setItem('gh_token', tokenInput.value.trim()));
+    const OWNER = "financemrcollins-gif";
+    const REPO = "Mr-Collins-Finance-";
+    const PATH = "books.json";
 
-    function toBase64Unicode(str) {
-      return btoa(unescape(encodeURIComponent(str)));
+    let books = [];
+    let fileSha = "";
+    let editIndex = -1;
+
+    // Restore token during current browser tab session so you don't re-paste on refresh
+    window.addEventListener("DOMContentLoaded", () => {
+      const saved = sessionStorage.getItem("mcf_gh_token");
+      if (saved) {
+        document.getElementById("token").value = saved;
+        loadBooks();
+      }
+    });
+
+    function setStatus(message, type = "") {
+      const box = document.getElementById("status");
+      box.textContent = message;
+      box.className = "status-box " + type;
     }
 
-    function fromBase64Unicode(b64) {
-      return decodeURIComponent(escape(atob(b64.replace(/\n/g, ''))));
+    function getToken() {
+      const token = document.getElementById("token").value.trim();
+      if (!token) {
+        setStatus("Please paste your GitHub token first.", "err");
+        return null;
+      }
+      sessionStorage.setItem("mcf_gh_token", token);
+      return token;
     }
 
-    function fileToBase64(file) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(reader.result.split(',')[1]);
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-      });
+    function updatePreview() {
+      const url = document.getElementById("cover").value.trim();
+      const preview = document.getElementById("coverPreview");
+      if (!url) {
+        preview.innerHTML = "Cover preview appears here";
+        return;
+      }
+      preview.innerHTML = `<img src="${url}" alt="Preview" onerror="this.parentElement.innerHTML='Could not load image link';" />`;
     }
 
-    async function getBooksFile() {
-      const res = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/books.json?t=${Date.now()}`, {
-        headers: tokenInput.value ? { Authorization: `Bearer ${tokenInput.value.trim()}` } : {}
-      });
-      const data = await res.json();
-      const books = JSON.parse(fromBase64Unicode(data.content));
-      return { books, sha: data.sha };
-    }
+    async function loadBooks() {
+      const token = getToken();
+      if (!token) return;
 
-    async function loadExisting() {
-      const container = document.getElementById('existingBooks');
+      setStatus("Connecting to GitHub and loading books...");
       try {
-        const { books } = await getBooksFile();
-        if (!books.length) {
-          container.innerHTML = '<p style="color:#b7ccc3;font-size:0.9rem;">No books published yet.</p>';
-          return;
+        const res = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/${PATH}?t=${Date.now()}`, {
+          headers: {
+            "Authorization": `Bearer ${token}`,
+            "Accept": "application/vnd.github+json"
+          }
+        });
+
+        if (res.status === 401) {
+          throw new Error("Invalid token. Check that you copied the full github_pat_... token.");
         }
-        container.innerHTML = books.map((b, index) => `
-          <div class="book-item">
-            <div>
-              <strong>${b.title}</strong><br/>
-              <small style="color:#b7ccc3;">${b.category}</small>
-            </div>
-            <button class="del-btn" onclick="deleteBook(${index})">Delete</button>
-          </div>
-        `).join('');
-      } catch (e) {
-        container.innerHTML = '<p style="color:#b7ccc3;font-size:0.9rem;">Could not load books list.</p>';
+        if (res.status === 404) {
+          throw new Error("Could not find books.json in your repository.");
+        }
+        if (!res.ok) {
+          throw new Error("GitHub error (" + res.status + "). Check token permissions.");
+        }
+
+        const data = await res.json();
+        fileSha = data.sha;
+
+        const cleanBase64 = data.content.replace(/\n/g, "");
+        const decoded = decodeURIComponent(escape(atob(cleanBase64)));
+        const parsed = JSON.parse(decoded);
+        books = Array.isArray(parsed) ? parsed : [];
+
+        renderBookList();
+        setStatus(`Connected! Loaded ${books.length} book(s) from books.json.`, "ok");
+      } catch (err) {
+        setStatus(err.message, "err");
       }
     }
 
-    async function publishBook() {
-      const token = tokenInput.value.trim();
-      const coverFile = document.getElementById('coverFile').files[0];
-      const title = document.getElementById('title').value.trim();
-      const category = document.getElementById('category').value;
-      const description = document.getElementById('description').value.trim();
-      const selarLink = document.getElementById('selarLink').value.trim();
-      const status = document.getElementById('status');
-      const btn = document.getElementById('publishBtn');
+    async function pushToGitHub(commitMessage) {
+      const token = getToken();
+      if (!token) return false;
 
-      if (!token) return alert('Paste your GitHub Access Token first.');
-      if (!coverFile || !title || !description || !selarLink) {
-        return alert('Please upload a cover image and fill in all fields.');
+      if (!fileSha) {
+        await loadBooks();
+        if (!fileSha) return false;
       }
 
-      btn.disabled = true;
-      status.textContent = 'Uploading cover image...';
-
+      setStatus("Saving changes to your website...");
       try {
-        const ext = coverFile.name.split('.').pop() || 'jpg';
-        const coverPath = `covers/${Date.now()}.${ext}`;
-        const coverBase64 = await fileToBase64(coverFile);
+        const jsonText = JSON.stringify(books, null, 2);
+        const encoded = btoa(unescape(encodeURIComponent(jsonText)));
 
-        const imgRes = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/${coverPath}`, {
-          method: 'PUT',
+        const res = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/${PATH}`, {
+          method: "PUT",
           headers: {
-            Authorization: `Bearer ${token}`,
-            'Content-Type': 'application/json'
+            "Authorization": `Bearer ${token}`,
+            "Accept": "application/vnd.github+json",
+            "Content-Type": "application/json"
           },
           body: JSON.stringify({
-            message: `Upload cover for ${title}`,
-            content: coverBase64
+            message: commitMessage,
+            content: encoded,
+            sha: fileSha
           })
         });
 
-        if (!imgRes.ok) throw new Error('Image upload failed. Check your token permissions.');
+        if (!res.ok) {
+          const errData = await res.json().catch(() => ({}));
+          throw new Error(errData.message || "Failed to save changes. Make sure Contents permission is Read and write.");
+        }
 
-        status.textContent = 'Saving book to website...';
-        const { books, sha } = await getBooksFile();
-
-        books.unshift({
-          id: Date.now(),
-          title,
-          category,
-          description,
-          selarLink,
-          cover: coverPath
-        });
-
-        const updateRes = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/books.json`, {
-          method: 'PUT',
-          headers: {
-            Authorization: `Bearer ${token}`,
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({
-            message: `Add book: ${title}`,
-            content: toBase64Unicode(JSON.stringify(books, null, 2)),
-            sha
-          })
-        });
-
-        if (!updateRes.ok) throw new Error('Failed to update books.json.');
-
-        status.textContent = 'Published! Your site will update in about 30 seconds.';
-        document.getElementById('coverFile').value = '';
-        document.getElementById('title').value = '';
-        document.getElementById('description').value = '';
-        document.getElementById('selarLink').value = '';
-        loadExisting();
+        const result = await res.json();
+        fileSha = result.content.sha;
+        renderBookList();
+        setStatus("Saved! Your live store will update in 1–2 minutes.", "ok");
+        return true;
       } catch (err) {
-        status.textContent = 'Error: ' + err.message;
-      } finally {
-        btn.disabled = false;
+        setStatus("Save error: " + err.message, "err");
+        return false;
       }
+    }
+
+    async function saveForm() {
+      const title = document.getElementById("title").value.trim();
+      const price = document.getElementById("price").value.trim();
+      const link = document.getElementById("link").value.trim();
+      const cover = document.getElementById("cover").value.trim();
+      const description = document.getElementById("description").value.trim();
+
+      if (!title || !price || !link) {
+        alert("Please fill in Book Title, Price, and Buy Link.");
+        return;
+      }
+
+      if (!fileSha) {
+        await loadBooks();
+        if (!fileSha) return;
+      }
+
+      const bookData = {
+        id: editIndex >= 0 ? books[editIndex].id : Date.now(),
+        title,
+        price,
+        cover,
+        link,
+        description
+      };
+
+      let msg = "";
+      if (editIndex >= 0) {
+        books[editIndex] = bookData;
+        msg = `Update book: ${title}`;
+      } else {
+        books.unshift(bookData);
+        msg = `Add book: ${title}`;
+      }
+
+      const ok = await pushToGitHub(msg);
+      if (ok) {
+        resetForm();
+      }
+    }
+
+    function startEdit(index) {
+      const book = books[index];
+      editIndex = index;
+
+      document.getElementById("title").value = book.title || "";
+      document.getElementById("price").value = book.price || "";
+      document.getElementById("link").value = book.link || "";
+      document.getElementById("cover").value = book.cover || "";
+      document.getElementById("description").value = book.description || "";
+      updatePreview();
+
+      document.getElementById("formHeading").textContent = "Edit eBook";
+      document.getElementById("saveBtn").textContent = "Save Book Changes";
+      document.getElementById("cancelEditBtn").style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function resetForm() {
+      editIndex = -1;
+      document.getElementById("title").value = "";
+      document.getElementById("price").value = "";
+      document.getElementById("link").value = "";
+      document.getElementById("cover").value = "";
+      document.getElementById("description").value = "";
+      updatePreview();
+
+      document.getElementById("formHeading").textContent = "2. Add New eBook";
+      document.getElementById("saveBtn").textContent = "Publish Book to Store";
+      document.getElementById("cancelEditBtn").style.display = "none";
     }
 
     async function deleteBook(index) {
-      const token = tokenInput.value.trim();
-      if (!token) return alert('Paste your GitHub Access Token first.');
-      if (!confirm('Remove this book from your website?')) return;
+      const target = books[index];
+      if (!confirm(`Remove "${target.title}" from your store?`)) return;
 
-      const status = document.getElementById('status');
-      status.textContent = 'Removing book...';
-
-      try {
-        const { books, sha } = await getBooksFile();
-        const removed = books.splice(index, 1);
-
-        const updateRes = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/books.json`, {
-          method: 'PUT',
-          headers: {
-            Authorization: `Bearer ${token}`,
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({
-            message: `Remove book: ${removed[0]?.title || 'book'}`,
-            content: toBase64Unicode(JSON.stringify(books, null, 2)),
-            sha
-          })
-        });
-
-        if (!updateRes.ok) throw new Error('Delete failed.');
-        status.textContent = 'Book removed!';
-        loadExisting();
-      } catch (err) {
-        status.textContent = 'Error: ' + err.message;
-      }
+      books.splice(index, 1);
+      await pushToGitHub(`Delete book: ${target.title}`);
     }
 
-    loadExisting();
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderBookList() {
+      const container = document.getElementById("bookList");
+      document.getElementById("bookCount").textContent = `${books.length} book${books.length === 1 ? "" : "s"}`;
+
+      if (!books.length) {
+        container.innerHTML = `<p style="color:#64748b; margin:0;">No books published yet. Fill out the form to add your first eBook!</p>`;
+        return;
+      }
+
+      container.innerHTML = books.map((book, idx) => {
+        const thumb = (book.cover || "").trim() || "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=300&q=80";
+        return `
+          <div class="book-item">
+            <img class="book-thumb" src="${escapeHtml(thumb)}" alt="" onerror="this.src='https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=300&q=80';" />
+            <div class="book-meta">
+              <h3>${escapeHtml(book.title)}</h3>
+              <div class="price-tag">${escapeHtml(book.price)}</div>
+              <p>${escapeHtml(book.description || "")}</p>
+              <div class="item-actions">
+                <button type="button" class="mini-btn edit" onclick="startEdit(${idx})">Edit</button>
+                <button type="button" class="mini-btn del" onclick="deleteBook(${idx})">Delete</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
   </script>
 </body>
 </html>
