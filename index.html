@@ -3,303 +3,489 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MR COLLINS FINANCE | Digital Guides & Books</title>
+  <title>Mr Collins Finance | Digital Book Store</title>
   <style>
     :root {
-      --bg-dark: #051811;
-      --bg-card: #0c2c20;
-      --bg-card-alt: #092219;
-      --gold: #d4af37;
-      --gold-soft: rgba(212, 175, 55, 0.25);
-      --text-main: #ffffff;
-      --text-muted: #c7d6cf;
-      --border: #1d4d3b;
+      --bg-page: #f8fafc;
+      --bg-white: #ffffff;
+      --text-dark: #0f172a;
+      --text-body: #475569;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --border: #e2e8f0;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
     }
 
     * {
       box-sizing: border-box;
+      scroll-behavior: smooth;
     }
 
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg-dark);
-      color: var(--text-main);
-      line-height: 1.5;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-dark);
+      line-height: 1.6;
     }
 
+    /* Top Navigation Bar */
+    .navbar {
+      background: var(--bg-white);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--text-dark);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .brand span {
+      color: var(--primary);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-body);
+      font-weight: 500;
+      font-size: 0.92rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .nav-cta {
+      background: var(--text-dark);
+      color: #ffffff !important;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem !important;
+      font-weight: 600 !important;
+    }
+
+    /* Hero Banner with Background Picture */
     .hero {
-      background: linear-gradient(180deg, #0b3324 0%, #061d15 100%);
-      border-bottom: 2px solid var(--gold);
-      padding: 36px 20px 30px;
+      position: relative;
+      background-image: linear-gradient(rgba(15, 23, 42, 0.68), rgba(15, 23, 42, 0.78)),
+        url("https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1600&q=80");
+      background-size: cover;
+      background-position: center;
+      color: #ffffff;
+      padding: 72px 20px;
       text-align: center;
     }
 
-    .hero-inner {
-      max-width: 760px;
+    .hero-content {
+      max-width: 720px;
       margin: 0 auto;
     }
 
-    .badge {
+    .hero-tag {
       display: inline-block;
-      font-size: 0.75rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--gold);
-      border: 1px solid var(--gold-soft);
-      background: rgba(212, 175, 55, 0.08);
-      padding: 4px 10px;
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(6px);
+      padding: 6px 14px;
       border-radius: 999px;
-      margin-bottom: 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
     }
 
-    h1 {
-      margin: 0 0 10px;
-      font-size: 1.85rem;
-      color: var(--gold);
-      letter-spacing: 0.03em;
+    .hero h1 {
+      margin: 0 0 16px;
+      font-size: clamp(1.9rem, 4vw, 2.9rem);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
     }
 
     .hero p {
-      margin: 0 auto 20px;
-      max-width: 540px;
-      color: var(--text-muted);
-      font-size: 1rem;
+      margin: 0 auto 28px;
+      font-size: 1.08rem;
+      color: #e2e8f0;
+      max-width: 580px;
     }
 
-    .tiktok-btn {
-      display: inline-block;
-      text-decoration: none;
-      color: var(--text-main);
-      border: 1px solid var(--gold);
-      background: rgba(212, 175, 55, 0.12);
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-weight: 600;
-      font-size: 0.92rem;
-    }
-
-    .tiktok-btn:hover {
-      background: var(--gold);
-      color: var(--bg-dark);
-    }
-
-    .container {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 24px 18px 40px;
-    }
-
-    .highlights {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
       gap: 12px;
-      margin-bottom: 24px;
     }
 
-    .highlight-box {
-      background: var(--bg-card-alt);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px;
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 13px 26px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      transition: background 0.2s;
     }
 
-    .highlight-box strong {
-      display: block;
-      color: var(--gold);
-      font-size: 0.95rem;
-      margin-bottom: 4px;
+    .btn-primary:hover {
+      background: var(--primary-hover);
     }
 
-    .highlight-box span {
-      color: var(--text-muted);
-      font-size: 0.85rem;
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 13px 22px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.98rem;
+      border: 1px solid rgba(255, 255, 255, 0.35);
     }
 
-    .toolbar {
+    /* Trust Strip */
+    .trust-strip {
+      background: var(--bg-white);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 20px;
+    }
+
+    .trust-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--text-body);
+      font-weight: 500;
+    }
+
+    /* Main Storefront Section */
+    .section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 48px 20px;
+    }
+
+    .section-header {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 18px;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 28px;
     }
 
-    .section-title {
+    .section-header h2 {
+      margin: 0 0 6px;
+      font-size: 1.65rem;
+      font-weight: 800;
+    }
+
+    .section-header p {
       margin: 0;
-      font-size: 1.3rem;
-      color: var(--text-main);
+      color: var(--text-body);
+      font-size: 0.98rem;
     }
 
-    .search-input {
+    .search-box {
+      padding: 11px 16px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg-white);
+      font-size: 0.95rem;
       width: 100%;
       max-width: 280px;
-      padding: 10px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--bg-card-alt);
-      color: var(--text-main);
-      font-size: 0.92rem;
+      outline: none;
     }
 
-    .grid {
+    .search-box:focus {
+      border-color: var(--primary);
+    }
+
+    /* Book Grid & Cards */
+    .books-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 24px;
     }
 
-    .card {
-      background: var(--bg-card);
+    .book-card {
+      background: var(--bg-white);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
       overflow: hidden;
+      box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      transition: transform 0.2s ease;
     }
 
-    .cover-wrap {
+    .book-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .book-cover {
       width: 100%;
-      aspect-ratio: 4 / 3;
-      background: #061a13;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      height: 230px;
+      background: #e2e8f0;
+      position: relative;
       overflow: hidden;
-      border-bottom: 1px solid var(--border);
     }
 
-    .cover-wrap img {
+    .book-cover img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
 
-    .cover-placeholder {
-      padding: 16px;
-      text-align: center;
-      color: var(--gold);
+    .book-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(15, 23, 42, 0.85);
+      color: #ffffff;
+      font-size: 0.75rem;
       font-weight: 700;
-      font-size: 1rem;
+      padding: 4px 10px;
+      border-radius: 6px;
     }
 
-    .card-body {
-      padding: 16px;
+    .book-info {
+      padding: 20px;
       flex: 1;
       display: flex;
       flex-direction: column;
     }
 
-    .price {
-      color: var(--gold);
-      font-weight: 700;
-      font-size: 1.05rem;
-      margin-bottom: 6px;
-    }
-
     .book-title {
       margin: 0 0 8px;
-      font-size: 1.15rem;
-      color: var(--text-main);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-dark);
     }
 
     .book-desc {
-      margin: 0 0 16px;
-      color: var(--text-muted);
-      font-size: 0.92rem;
+      margin: 0 0 20px;
+      font-size: 0.93rem;
+      color: var(--text-body);
       flex: 1;
     }
 
-    .buy-btn {
-      display: block;
-      text-align: center;
-      text-decoration: none;
-      background: var(--gold);
-      color: var(--bg-dark);
-      font-weight: 700;
-      padding: 11px 14px;
-      border-radius: 8px;
-      font-size: 0.95rem;
+    .book-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
     }
 
-    .buy-btn.disabled {
-      background: #1b4335;
-      color: var(--text-muted);
+    .book-price {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--text-dark);
+    }
+
+    .buy-button {
+      background: var(--primary);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-align: center;
+    }
+
+    .buy-button:hover {
+      background: var(--primary-hover);
+    }
+
+    .buy-button.coming-soon {
+      background: #e2e8f0;
+      color: #64748b;
       pointer-events: none;
     }
 
-    .empty-banner {
-      background: var(--bg-card-alt);
-      border: 1px dashed var(--gold);
-      border-radius: 12px;
-      padding: 18px;
-      text-align: center;
-      color: var(--text-muted);
-      margin-bottom: 18px;
+    /* About Section */
+    .about-section {
+      background: var(--bg-white);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 56px 20px;
     }
 
+    .about-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 32px;
+      align-items: center;
+    }
+
+    .about-image img {
+      width: 100%;
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      display: block;
+    }
+
+    .about-text h2 {
+      margin: 0 0 12px;
+      font-size: 1.7rem;
+      font-weight: 800;
+    }
+
+    .about-text p {
+      color: var(--text-body);
+      margin: 0 0 16px;
+      font-size: 1rem;
+    }
+
+    /* Footer */
     footer {
-      border-top: 1px solid var(--border);
+      background: #0f172a;
+      color: #94a3b8;
+      padding: 36px 20px;
       text-align: center;
-      padding: 20px;
-      color: var(--text-muted);
-      font-size: 0.85rem;
+      font-size: 0.9rem;
+    }
+
+    footer strong {
+      color: #ffffff;
     }
   </style>
 </head>
 <body>
+
+  <!-- Top Navigation -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="#" class="brand">MR COLLINS <span>FINANCE</span></a>
+      <div class="nav-links">
+        <a href="#books">eBooks</a>
+        <a href="#about">About</a>
+        <a href="https://www.tiktok.com/@mrcollinsfinance" target="_blank" rel="noopener noreferrer" class="nav-cta">TikTok</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Banner with Real Background Photo -->
   <header class="hero">
-    <div class="hero-inner">
-      <div class="badge">Personal Finance Library</div>
-      <h1>MR COLLINS FINANCE</h1>
-      <p>Practical guides on saving, budgeting, investing, and building long-term financial clarity.</p>
-      <a class="tiktok-btn" href="https://www.tiktok.com/@mrcollinsfinance" target="_blank" rel="noopener noreferrer">
-        TikTok @mrcollinsfinance
-      </a>
+    <div class="hero-content">
+      <div class="hero-tag">Digital Finance Storefront</div>
+      <h1>Master Your Money With Simple, Practical Guides</h1>
+      <p>Step-by-step eBooks designed to help you save smarter, budget without stress, and start investing with confidence.</p>
+      <div class="hero-buttons">
+        <a href="#books" class="btn-primary">Browse eBooks</a>
+        <a href="https://www.tiktok.com/@mrcollinsfinance" target="_blank" rel="noopener noreferrer" class="btn-secondary">Follow @mrcollinsfinance</a>
+      </div>
     </div>
   </header>
 
-  <main class="container">
-    <section class="highlights" aria-label="Highlights">
-      <div class="highlight-box">
-        <strong>Actionable Money Playbooks</strong>
-        <span>Clear frameworks for everyday budgeting, saving, and smart investing.</span>
-      </div>
-      <div class="highlight-box">
-        <strong>Beginner-Friendly</strong>
-        <span>Broken down in plain language without confusing financial jargon.</span>
-      </div>
-      <div class="highlight-box">
-        <strong>Instant Digital Access</strong>
-        <span>Pick a guide and head straight to checkout once published.</span>
-      </div>
-    </section>
+  <!-- Highlights Strip -->
+  <div class="trust-strip">
+    <div class="trust-inner">
+      <div>Instant PDF Download</div>
+      <div>Plain, Beginner-Friendly Language</div>
+      <div>Read on Phone, Tablet, or Laptop</div>
+    </div>
+  </div>
 
-    <div class="toolbar">
-      <h2 class="section-title">Available Books & Guides</h2>
+  <!-- Books Catalog Section -->
+  <main id="books" class="section">
+    <div class="section-header">
+      <div>
+        <h2>Featured eBooks</h2>
+        <p>Choose a guide below to view details and get instant access.</p>
+      </div>
       <input
         type="search"
         id="searchInput"
-        class="search-input"
-        placeholder="Search books by title or topic..."
+        class="search-box"
+        placeholder="Search books..."
         oninput="filterBooks()"
       />
     </div>
 
-    <div id="emptyBanner" class="empty-banner" style="display: none;">
-      No books have been published to <code>books.json</code> yet. Add your books from <strong>admin.html</strong> and they will appear here automatically.
-    </div>
-
-    <div id="booksGrid" class="grid"></div>
+    <div id="booksGrid" class="books-grid"></div>
   </main>
 
+  <!-- About Section with Picture -->
+  <section id="about" class="about-section">
+    <div class="about-grid">
+      <div class="about-image">
+        <img src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=1000&q=80" alt="Personal finance planning and growth" />
+      </div>
+      <div class="about-text">
+        <h2>Why Mr Collins Finance?</h2>
+        <p>Most finance advice sounds complicated and overwhelming. Every guide in this store is written to give you clear, practical steps you can apply right away—whether you are trying to stop living paycheck to paycheck or making your first investment.</p>
+        <p>Follow daily money tips on TikTok <strong>@mrcollinsfinance</strong> or grab a complete step-by-step eBook above.</p>
+        <a href="#books" class="btn-primary">Explore the Library</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
   <footer>
-    &copy; 2026 MR COLLINS FINANCE. All rights reserved.
+    <p><strong>MR COLLINS FINANCE</strong> &bull; Personal Finance Education &amp; Digital Guides</p>
+    <p>&copy; 2026 All rights reserved.</p>
   </footer>
 
   <script>
     let allBooks = [];
+
+    const sampleBooks = [
+      {
+        title: "The Complete Guide to Investing",
+        price: "Coming Soon",
+        cover: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=900&q=80",
+        description: "A comprehensive step-by-step guide to stocks, ETFs, bonds, real estate, and building long-term wealth.",
+        link: "",
+        isSample: true
+      },
+      {
+        title: "Paycheck-to-Paycheck Escape Plan",
+        price: "Coming Soon",
+        cover: "https://images.unsplash.com/photo-1554224154-26032ffc0d07?auto=format&fit=crop&w=900&q=80",
+        description: "Practical budgeting systems and daily money habits to take control of your income and grow your savings.",
+        link: "",
+        isSample: true
+      },
+      {
+        title: "Smart Saving & Emergency Fund Blueprint",
+        price: "Coming Soon",
+        cover: "https://images.unsplash.com/photo-1565514020179-026b92b84bb6?auto=format&fit=crop&w=900&q=80",
+        description: "Learn how to build a solid financial safety net even when starting with a small monthly income.",
+        link: "",
+        isSample: true
+      }
+    ];
 
     function escapeHtml(str) {
       return String(str || "")
@@ -309,36 +495,38 @@
         .replace(/"/g, "&quot;");
     }
 
-    function renderCards(items, isPlaceholder = false) {
+    function renderBooks(list) {
       const grid = document.getElementById("booksGrid");
-      if (!items.length) {
-        grid.innerHTML = `<p style="color:#c7d6cf;">No matching books found.</p>`;
+      if (!list.length) {
+        grid.innerHTML = `<p style="color:#475569;">No books match your search.</p>`;
         return;
       }
 
-      grid.innerHTML = items.map(book => {
-        const title = escapeHtml(book.title || "Untitled Guide");
-        const price = escapeHtml(book.price || "Coming Soon");
-        const desc = escapeHtml(book.description || "Practical personal finance guide.");
-        const cover = (book.cover || "").trim();
+      grid.innerHTML = list.map(book => {
+        const title = escapeHtml(book.title || "Untitled eBook");
+        const price = escapeHtml(book.price || "Free / TBD");
+        const desc = escapeHtml(book.description || "Practical personal finance eBook.");
+        const cover = (book.cover || "").trim() || "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=900&q=80";
         const link = (book.link || "").trim();
+        const badgeText = book.isSample ? "Preview" : "PDF eBook";
 
-        const coverHtml = cover
-          ? `<img src="${escapeHtml(cover)}" alt="${title}" onerror="this.parentElement.innerHTML='<div class=\\'cover-placeholder\\'>${title}</div>';" />`
-          : `<div class="cover-placeholder">${title}</div>`;
-
-        const buttonHtml = !isPlaceholder && link
-          ? `<a class="buy-btn" href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer">Get This Book</a>`
-          : `<span class="buy-btn disabled">${isPlaceholder ? "Publishing Soon" : "Link Coming Soon"}</span>`;
+        const btn = (!book.isSample && link)
+          ? `<a href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer" class="buy-button">Buy Now</a>`
+          : `<span class="buy-button coming-soon">Coming Soon</span>`;
 
         return `
-          <article class="card">
-            <div class="cover-wrap">${coverHtml}</div>
-            <div class="card-body">
-              <div class="price">${price}</div>
+          <article class="book-card">
+            <div class="book-cover">
+              <span class="book-badge">${badgeText}</span>
+              <img src="${escapeHtml(cover)}" alt="${title}" onerror="this.src='https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=900&q=80';" />
+            </div>
+            <div class="book-info">
               <h3 class="book-title">${title}</h3>
               <p class="book-desc">${desc}</p>
-              ${buttonHtml}
+              <div class="book-footer">
+                <span class="book-price">${price}</span>
+                ${btn}
+              </div>
             </div>
           </article>
         `;
@@ -347,49 +535,31 @@
 
     function filterBooks() {
       const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      if (!allBooks.length) return;
-      const filtered = allBooks.filter(b =>
+      const source = allBooks.length ? allBooks : sampleBooks;
+      const filtered = source.filter(b =>
         (b.title || "").toLowerCase().includes(q) ||
-        (b.description || "").toLowerCase().includes(q) ||
-        (b.price || "").toLowerCase().includes(q)
+        (b.description || "").toLowerCase().includes(q)
       );
-      renderCards(filtered, false);
+      renderBooks(filtered);
     }
 
-    async function loadCatalog() {
-      const banner = document.getElementById("emptyBanner");
+    async function initStore() {
       try {
         const res = await fetch(`./books.json?t=${Date.now()}`);
-        if (!res.ok) throw new Error("Failed to load books.json");
+        if (!res.ok) throw new Error("Failed");
         const data = await res.json();
-
         if (Array.isArray(data) && data.length > 0) {
           allBooks = data;
-          banner.style.display = "none";
-          renderCards(allBooks, false);
+          renderBooks(allBooks);
         } else {
-          allBooks = [];
-          banner.style.display = "block";
-          renderCards([
-            {
-              title: "Saving & Budgeting Blueprint",
-              price: "Upcoming",
-              description: "Learn how to track expenses, stop living paycheck to paycheck, and build steady savings habits."
-            },
-            {
-              title: "Smart Investing Foundations",
-              price: "Upcoming",
-              description: "Understand core investment vehicles, risk management, and long-term wealth building."
-            }
-          ], true);
+          renderBooks(sampleBooks);
         }
-      } catch (err) {
-        banner.style.display = "block";
-        renderCards([], false);
+      } catch (e) {
+        renderBooks(sampleBooks);
       }
     }
 
-    loadCatalog();
+    initStore();
   </script>
 </body>
 </html>
