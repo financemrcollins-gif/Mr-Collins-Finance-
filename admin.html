@@ -323,7 +323,7 @@
       <h2>1. Connect Your GitHub Token</h2>
       <label for="token">Personal Access Token (Fine-Grained)</label>
       <input type="password" id="token" placeholder="Paste your github_pat_... token here" />
-      <button type="button" class="btn btn-dark" onclick="loadBooks()">Connect &amp; Load Books</button>
+      <button type="button" class="btn btn-dark" id="loadBtn" onclick="loadBooks()">Connect &amp; Load Books</button>
       <div id="status" class="status-box">Paste your token above and tap "Connect &amp; Load Books" to start.</div>
     </div>
 
@@ -377,6 +377,7 @@
     let books = [];
     let fileSha = "";
     let editIndex = -1;
+    let isBusy = false;
 
     window.addEventListener("DOMContentLoaded", () => {
       const saved = sessionStorage.getItem("mcf_gh_token");
@@ -387,11 +388,19 @@
     });
 
     function toUsdPrice(raw) {
-      const cleaned = String(raw || "")
-        .replace(/₦|ngn|usd|\$/gi, "")
-        .trim();
+      const text = String(raw || "").trim();
+      if (/coming soon|free|tbd/i.test(text)) return text;
+      const cleaned = text.replace(/₦|ngn|usd|\$/gi, "").trim();
       if (!cleaned) return "$0";
       return `$${cleaned}`;
+    }
+
+    function setBusy(busy) {
+      isBusy = busy;
+      const loadBtn = document.getElementById("loadBtn");
+      const saveBtn = document.getElementById("saveBtn");
+      if (loadBtn) loadBtn.disabled = busy;
+      if (saveBtn) saveBtn.disabled = busy;
     }
 
     function setStatus(message, type = "") {
@@ -420,10 +429,27 @@
       preview.innerHTML = `<img src="${url}" alt="Preview" onerror="this.parentElement.innerHTML='Could not load image link';" />`;
     }
 
+    function decodeBase64Utf8(base64Str) {
+      const clean = base64Str.replace(/\n/g, "");
+      const bytes = Uint8Array.from(atob(clean), c => c.charCodeAt(0));
+      return new TextDecoder("utf-8").decode(bytes);
+    }
+
+    function encodeBase64Utf8(text) {
+      const bytes = new TextEncoder().encode(text);
+      let bin = "";
+      for (let i = 0; i < bytes.length; i++) {
+        bin += String.fromCharCode(bytes[i]);
+      }
+      return btoa(bin);
+    }
+
     async function loadBooks() {
+      if (isBusy) return;
       const token = getToken();
       if (!token) return;
 
+      setBusy(true);
       setStatus("Connecting to GitHub and loading books...");
       try {
         const res = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/${PATH}?t=${Date.now()}`, {
@@ -446,8 +472,7 @@
         const data = await res.json();
         fileSha = data.sha;
 
-        const cleanBase64 = data.content.replace(/\n/g, "");
-        const decoded = decodeURIComponent(escape(atob(cleanBase64)));
+        const decoded = decodeBase64Utf8(data.content);
         const parsed = JSON.parse(decoded);
         books = Array.isArray(parsed) ? parsed : [];
 
@@ -455,6 +480,8 @@
         setStatus(`Connected! Loaded ${books.length} book(s) from books.json.`, "ok");
       } catch (err) {
         setStatus(err.message, "err");
+      } finally {
+        setBusy(false);
       }
     }
 
@@ -467,10 +494,11 @@
         if (!fileSha) return false;
       }
 
+      setBusy(true);
       setStatus("Saving changes to your website...");
       try {
         const jsonText = JSON.stringify(books, null, 2);
-        const encoded = btoa(unescape(encodeURIComponent(jsonText)));
+        const encoded = encodeBase64Utf8(jsonText);
 
         const res = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/${PATH}`, {
           method: "PUT",
@@ -499,10 +527,13 @@
       } catch (err) {
         setStatus("Save error: " + err.message, "err");
         return false;
+      } finally {
+        setBusy(false);
       }
     }
 
     async function saveForm() {
+      if (isBusy) return;
       const title = document.getElementById("title").value.trim();
       const rawPrice = document.getElementById("price").value.trim();
       const link = document.getElementById("link").value.trim();
@@ -577,6 +608,7 @@
     }
 
     async function deleteBook(index) {
+      if (isBusy) return;
       const target = books[index];
       if (!confirm(`Remove "${target.title}" from your store?`)) return;
 
