@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MR COLLINS FINANCE | Digital Library</title>
+  <style>
+    :root {
+      --bg-dark: #071f17;
+      --bg-card: #0d3125;
+      --emerald: #134e3a;
+      --gold: #d4af37;
+      --gold-hover: #e5c349;
+      --text-light: #f8faf9;
+      --text-muted: #b7ccc3;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, #04140e, var(--emerald));
+      border-bottom: 2px solid var(--gold);
+      padding: 2.2rem 1.2rem;
+      text-align: center;
+    }
+    .brand {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+    .tagline {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-top: 0.4rem;
+      max-width: 540px;
+      margin-inline: auto;
+    }
+    .social-links {
+      margin-top: 1rem;
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .social-links a {
+      color: var(--text-light);
+      text-decoration: none;
+      font-size: 0.85rem;
+      border: 1px solid var(--gold);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+    }
+    .container {
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 1.5rem 1.1rem 3rem;
+    }
+    .filters {
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      padding-bottom: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+    .filter-btn {
+      background: var(--bg-card);
+      color: var(--text-light);
+      border: 1px solid #1f5c47;
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .filter-btn.active {
+      background: var(--gold);
+      color: #071f17;
+      font-weight: 700;
+      border-color: var(--gold);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid #1b4d3c;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+    .cover {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      background: #051711;
+    }
+    .card-body {
+      padding: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .category-badge {
+      align-self: flex-start;
+      background: rgba(212, 175, 55, 0.16);
+      color: var(--gold);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.2rem 0.65rem;
+      border-radius: 6px;
+      text-transform: uppercase;
+      margin-bottom: 0.55rem;
+    }
+    .book-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .book-desc {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 1.2rem;
+      flex: 1;
+    }
+    .buy-btn {
+      display: block;
+      text-align: center;
+      background: var(--gold);
+      color: #071f17;
+      font-weight: 800;
+      text-decoration: none;
+      padding: 0.8rem 1rem;
+      border-radius: 10px;
+      transition: background 0.2s;
+    }
+    .buy-btn:hover { background: var(--gold-hover); }
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--text-muted);
+      background: var(--bg-card);
+      border-radius: 14px;
+      border: 1px dashed #24634d;
+    }
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      border-top: 1px solid #163f31;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">MR COLLINS FINANCE</div>
+    <p class="tagline">Practical guides on saving, budgeting, investing, and building long-term financial clarity.</p>
+    <div class="social-links">
+      <a href="https://www.tiktok.com/@mrcollinsfinance" target="_blank" rel="noopener">TikTok @mrcollinsfinance</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="filters" id="filters"></div>
+    <div class="grid" id="bookGrid"></div>
+    <div class="empty-state" id="emptyState" style="display:none;">
+      New finance eBooks are being added soon. Check back shortly!
+    </div>
+  </main>
+
+  <footer>
+    &copy; <span id="year"></span> MR COLLINS FINANCE. All rights reserved.
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    let allBooks = [];
+    let selectedCategory = 'All';
+
+    async function loadBooks() {
+      try {
+        const res = await fetch('books.json?v=' + Date.now());
+        allBooks = await res.json();
+        renderFilters();
+        renderBooks();
+      } catch (err) {
+        document.getElementById('emptyState').style.display = 'block';
+      }
+    }
+
+    function renderFilters() {
+      const filtersEl = document.getElementById('filters');
+      if (!allBooks.length) {
+        filtersEl.innerHTML = '';
+        return;
+      }
+      const categories = ['All', ...new Set(allBooks.map(b => b.category).filter(Boolean))];
+      filtersEl.innerHTML = categories.map(cat => `
+        <button class="filter-btn ${cat === selectedCategory ? 'active' : ''}" onclick="setCategory('${cat.replace(/'/g, "\\'")}')">
+          ${cat}
+        </button>
+      `).join('');
+    }
+
+    function setCategory(cat) {
+      selectedCategory = cat;
+      renderFilters();
+      renderBooks();
+    }
+
+    function renderBooks() {
+      const grid = document.getElementById('bookGrid');
+      const empty = document.getElementById('emptyState');
+      const filtered = selectedCategory === 'All'
+        ? allBooks
+        : allBooks.filter(b => b.category === selectedCategory);
+
+      if (!filtered.length) {
+        grid.innerHTML = '';
+        empty.style.display = 'block';
+        return;
+      }
+
+      empty.style.display = 'none';
+      grid.innerHTML = filtered.map(book => `
+        <article class="card">
+          <img class="cover" src="${book.cover}" alt="${book.title}" loading="lazy" />
+          <div class="card-body">
+            <span class="category-badge">${book.category || 'Finance'}</span>
+            <h2 class="book-title">${book.title}</h2>
+            <p class="book-desc">${book.description}</p>
+            <a class="buy-btn" href="${book.selarLink}" target="_blank" rel="noopener">Buy on Selar</a>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    loadBooks();
+  </script>
+</body>
+</html>
