@@ -3,26 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mr Collins Finance — Personal Finance, Investing &amp; eBooks</title>
+  <title>Mr Collins Finance — Investment, Personal Finance &amp; Business eBooks</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
-      --bg: #f4f7f5;
+      --bg: #f3f7f4;
       --surface: #ffffff;
-      --surface-soft: #eef4f0;
-      --forest: #062a1d;
-      --emerald: #0b5239;
-      --emerald-mid: #126b4b;
-      --gold: #d6a536;
-      --gold-bright: #e7bc55;
-      --gold-tint: #fdf6e2;
-      --text: #102019;
-      --muted: #4f645b;
-      --border: #d9e5de;
-      --radius-lg: 20px;
-      --radius-md: 15px;
-      --shadow-sm: 0 6px 18px rgba(6, 42, 29, 0.05);
-      --shadow-md: 0 14px 34px rgba(6, 42, 29, 0.09);
+      --surface-tint: #edf4ef;
+      --forest: #05261a;
+      --emerald: #0a5238;
+      --emerald-bright: #12704e;
+      --gold: #d6a434;
+      --gold-light: #f3d078;
+      --gold-bg: #fdf6e3;
+      --ink: #0f2018;
+      --muted: #4b6157;
+      --line: #d7e4dd;
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow-sm: 0 8px 22px rgba(5, 38, 26, 0.06);
+      --shadow-lg: 0 18px 44px rgba(5, 38, 26, 0.11);
     }
 
     * {
@@ -38,8 +39,8 @@
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
+      color: var(--ink);
+      line-height: 1.62;
       overflow-x: hidden;
     }
 
@@ -50,23 +51,23 @@
 
     .container {
       width: 100%;
-      max-width: 1200px;
+      max-width: 1220px;
       margin: 0 auto;
       padding: 0 20px;
     }
 
-    /* Header */
+    /* Navigation */
     header {
       position: sticky;
       top: 0;
-      z-index: 50;
-      background: rgba(6, 42, 29, 0.96);
+      z-index: 60;
+      background: rgba(5, 38, 26, 0.96);
       backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(214, 165, 54, 0.28);
+      border-bottom: 1px solid rgba(214, 164, 52, 0.28);
     }
 
-    .nav-inner {
-      min-height: 70px;
+    .nav-row {
+      min-height: 72px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -78,21 +79,22 @@
       align-items: center;
       gap: 10px;
       color: #ffffff;
-      font-weight: 800;
-      font-size: 0.98rem;
+      font-weight: 850;
       letter-spacing: 0.5px;
+      font-size: 0.98rem;
     }
 
-    .brand-mark {
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
+    .brand-gem {
+      width: 13px;
+      height: 13px;
+      border-radius: 4px;
+      transform: rotate(45deg);
       background: var(--gold);
-      box-shadow: 0 0 12px rgba(214, 165, 54, 0.75);
+      box-shadow: 0 0 14px rgba(214, 164, 52, 0.75);
       flex-shrink: 0;
     }
 
-    .nav-links {
+    .nav-menu {
       display: flex;
       align-items: center;
       gap: 22px;
@@ -101,11 +103,11 @@
       font-weight: 500;
     }
 
-    .nav-links a:hover {
-      color: var(--gold-bright);
+    .nav-menu a:hover {
+      color: var(--gold-light);
     }
 
-    .nav-actions {
+    .nav-btns {
       display: flex;
       align-items: center;
       gap: 10px;
@@ -116,11 +118,11 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      border-radius: 12px;
-      font-weight: 700;
-      cursor: pointer;
       border: none;
-      transition: transform 0.15s ease, background 0.15s ease, opacity 0.15s ease;
+      border-radius: var(--radius-md);
+      font-weight: 750;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
     }
 
     .btn:active {
@@ -130,45 +132,45 @@
     .btn-gold {
       background: var(--gold);
       color: var(--forest);
-      padding: 13px 20px;
-      font-size: 0.95rem;
+      padding: 13px 22px;
+      font-size: 0.96rem;
     }
 
     .btn-gold:hover {
-      background: var(--gold-bright);
+      background: var(--gold-light);
     }
 
     .btn-nav-gold {
       background: var(--gold);
       color: var(--forest);
-      padding: 9px 14px;
+      padding: 9px 15px;
       font-size: 0.85rem;
     }
 
-    .btn-ghost-light {
-      background: rgba(255, 255, 255, 0.06);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      padding: 12px 18px;
-      font-size: 0.94rem;
-    }
-
-    .btn-ghost-light:hover {
-      border-color: var(--gold);
-      color: var(--gold-bright);
-    }
-
-    .btn-nav-ghost {
+    .btn-nav-admin {
       background: transparent;
       color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.26);
+      border: 1px solid rgba(255, 255, 255, 0.25);
       padding: 8px 13px;
       font-size: 0.84rem;
     }
 
-    .btn-nav-ghost:hover {
+    .btn-nav-admin:hover {
       border-color: var(--gold);
-      color: var(--gold-bright);
+      color: var(--gold-light);
+    }
+
+    .btn-outline-hero {
+      background: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 12px 20px;
+      font-size: 0.95rem;
+    }
+
+    .btn-outline-hero:hover {
+      border-color: var(--gold-light);
+      color: var(--gold-light);
     }
 
     .btn-buy {
@@ -186,156 +188,174 @@
     /* Hero */
     .hero {
       background:
-        radial-gradient(circle at 85% 20%, rgba(214, 165, 54, 0.18), transparent 42%),
-        linear-gradient(145deg, var(--forest) 0%, var(--emerald) 62%, var(--emerald-mid) 100%);
+        radial-gradient(circle at 82% 18%, rgba(214, 164, 52, 0.22), transparent 44%),
+        linear-gradient(142deg, var(--forest) 0%, var(--emerald) 62%, var(--emerald-bright) 100%);
       color: #ffffff;
-      padding: 68px 0 74px;
+      padding: 64px 0 72px;
       border-bottom: 4px solid var(--gold);
     }
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.32fr 0.92fr;
+      grid-template-columns: 1.25fr 0.95fr;
       gap: 34px;
       align-items: center;
     }
 
-    .hero-pill {
+    .hero-tag {
       display: inline-block;
-      background: rgba(214, 165, 54, 0.16);
-      color: #f9df9d;
-      border: 1px solid rgba(214, 165, 54, 0.45);
-      padding: 6px 13px;
+      background: rgba(214, 164, 52, 0.16);
+      color: var(--gold-light);
+      border: 1px solid rgba(214, 164, 52, 0.45);
+      padding: 6px 14px;
       border-radius: 999px;
       font-size: 0.78rem;
-      font-weight: 700;
+      font-weight: 750;
       letter-spacing: 0.6px;
       margin-bottom: 16px;
     }
 
     .hero h1 {
-      font-size: clamp(2.05rem, 4.6vw, 3.3rem);
-      line-height: 1.13;
+      font-size: clamp(2.1rem, 4.6vw, 3.35rem);
+      line-height: 1.12;
       font-weight: 850;
       margin-bottom: 16px;
     }
 
     .hero h1 span {
-      color: var(--gold-bright);
+      color: var(--gold-light);
     }
 
     .hero p {
-      color: #e3eee9;
+      color: #e4efea;
       font-size: 1.05rem;
-      max-width: 620px;
-      margin-bottom: 26px;
+      max-width: 610px;
+      margin-bottom: 24px;
     }
 
-    .hero-actions {
+    .hero-cta {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 30px;
+      margin-bottom: 28px;
     }
 
-    .hero-metrics {
+    .hero-badges {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 12px;
     }
 
-    .metric-card {
+    .hero-badge {
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(255, 255, 255, 0.15);
       border-radius: 14px;
-      padding: 14px;
+      padding: 13px 14px;
     }
 
-    .metric-card strong {
+    .hero-badge strong {
       display: block;
-      color: var(--gold-bright);
-      font-size: 1.1rem;
+      color: var(--gold-light);
+      font-size: 1.04rem;
     }
 
-    .metric-card span {
+    .hero-badge span {
       font-size: 0.82rem;
       color: #d9e7e1;
     }
 
-    .hero-panel {
-      background: rgba(6, 42, 29, 0.74);
-      border: 1px solid rgba(214, 165, 54, 0.36);
-      border-radius: var(--radius-lg);
-      padding: 24px;
-      box-shadow: var(--shadow-md);
+    .hero-visual {
+      background: rgba(5, 38, 26, 0.72);
+      border: 1px solid rgba(214, 164, 52, 0.38);
+      border-radius: var(--radius-xl);
+      padding: 18px;
+      box-shadow: var(--shadow-lg);
     }
 
-    .hero-panel h2 {
-      color: var(--gold-bright);
-      font-size: 1.18rem;
-      margin-bottom: 14px;
-    }
-
-    .panel-items {
-      list-style: none;
-      display: grid;
-      gap: 12px;
-    }
-
-    .panel-items li {
-      background: rgba(255, 255, 255, 0.06);
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 0.91rem;
-      color: #ebf4ef;
-    }
-
-    .panel-items strong {
+    .hero-visual svg {
+      width: 100%;
+      height: auto;
       display: block;
-      color: #ffffff;
-      margin-bottom: 2px;
+      border-radius: 16px;
     }
 
     /* Sections */
-    section.section-block {
+    section.sec {
       padding: 66px 0;
     }
 
-    .section-header {
+    .sec-head {
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 16px;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
-    .section-header h2 {
-      font-size: clamp(1.6rem, 3.2vw, 2.25rem);
+    .sec-head h2 {
+      font-size: clamp(1.62rem, 3.2vw, 2.28rem);
       color: var(--forest);
+      font-weight: 850;
       line-height: 1.18;
-      font-weight: 800;
     }
 
-    .section-header p {
+    .sec-head p {
       color: var(--muted);
-      max-width: 640px;
+      max-width: 650px;
       margin-top: 6px;
       font-size: 0.97rem;
     }
 
-    /* Horizontal eBook Carousel */
-    .carousel-controls {
+    /* Category Filter Bar + Scroll Controls */
+    .shelf-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .category-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .cat-tab {
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .cat-tab:hover {
+      border-color: var(--emerald);
+    }
+
+    .cat-tab.active {
+      background: var(--forest);
+      color: var(--gold-light);
+      border-color: var(--forest);
+    }
+
+    .scroll-arrows {
       display: flex;
       align-items: center;
       gap: 10px;
     }
 
-    .carousel-btn {
+    .arrow-btn {
       width: 44px;
       height: 44px;
       border-radius: 50%;
-      border: 1px solid var(--border);
+      border: 1px solid var(--line);
       background: var(--surface);
       color: var(--forest);
       font-size: 1.35rem;
@@ -345,15 +365,15 @@
       align-items: center;
       justify-content: center;
       box-shadow: var(--shadow-sm);
-      transition: background 0.15s ease, border-color 0.15s ease;
     }
 
-    .carousel-btn:hover {
-      background: var(--gold-tint);
+    .arrow-btn:hover {
+      background: var(--gold-bg);
       border-color: var(--emerald);
     }
 
-    .ebook-track {
+    /* Horizontal eBook Shelf */
+    .ebook-shelf {
       display: flex;
       gap: 22px;
       overflow-x: auto;
@@ -362,46 +382,46 @@
       padding: 6px 2px 18px;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: thin;
-      scrollbar-color: var(--emerald) var(--border);
+      scrollbar-color: var(--emerald) var(--line);
     }
 
-    .ebook-card {
-      flex: 0 0 min(88vw, 340px);
+    .book-card {
+      flex: 0 0 min(88vw, 342px);
       scroll-snap-align: start;
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
       overflow: hidden;
-      box-shadow: var(--shadow-md);
+      box-shadow: var(--shadow-lg);
       display: flex;
       flex-direction: column;
       transition: transform 0.2s ease, border-color 0.2s ease;
     }
 
-    .ebook-card:hover {
+    .book-card:hover {
       transform: translateY(-4px);
       border-color: var(--gold);
     }
 
-    .ebook-cover {
+    .book-cover {
       width: 100%;
       aspect-ratio: 4 / 5;
-      background: var(--surface-soft);
-      border-bottom: 1px solid var(--border);
+      background: var(--surface-tint);
+      border-bottom: 1px solid var(--line);
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    .ebook-cover img {
+    .book-cover img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
 
-    .ebook-cover-fallback {
+    .book-cover-placeholder {
       padding: 24px;
       text-align: center;
       font-weight: 800;
@@ -409,14 +429,28 @@
       font-size: 1.05rem;
     }
 
-    .ebook-content {
+    .book-body {
       padding: 20px;
       display: flex;
       flex-direction: column;
       flex: 1;
     }
 
-    .ebook-title-row {
+    .book-cat-pill {
+      align-self: flex-start;
+      background: var(--surface-tint);
+      color: var(--emerald);
+      border: 1px solid #c6ddd0;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .book-head {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
@@ -424,30 +458,30 @@
       margin-bottom: 10px;
     }
 
-    .ebook-name {
-      font-size: 1.15rem;
-      font-weight: 800;
+    .book-title {
+      font-size: 1.14rem;
+      font-weight: 850;
       color: var(--forest);
       line-height: 1.3;
     }
 
-    .ebook-price {
-      background: var(--gold-tint);
+    .book-price {
+      background: var(--gold-bg);
       color: var(--forest);
-      border: 1px solid rgba(214, 165, 54, 0.55);
-      font-weight: 800;
+      border: 1px solid rgba(214, 164, 52, 0.55);
+      font-weight: 850;
       font-size: 0.94rem;
       padding: 4px 10px;
       border-radius: 999px;
       white-space: nowrap;
     }
 
-    .ebook-desc-wrap {
+    .book-desc-box {
       margin-bottom: 18px;
       flex: 1;
     }
 
-    .ebook-desc {
+    .book-desc {
       color: var(--muted);
       font-size: 0.93rem;
       white-space: pre-line;
@@ -457,7 +491,7 @@
       overflow: hidden;
     }
 
-    .ebook-desc.expanded {
+    .book-desc.expanded {
       display: block;
       -webkit-line-clamp: unset;
       overflow: visible;
@@ -469,140 +503,156 @@
       border: none;
       padding: 0;
       color: var(--emerald);
-      font-weight: 700;
+      font-weight: 750;
       font-size: 0.88rem;
       cursor: pointer;
       text-decoration: underline;
     }
 
-    .read-more-btn:hover {
-      color: var(--forest);
-    }
-
-    .shelf-message {
+    .shelf-empty {
       width: 100%;
       background: var(--surface);
-      border: 1px dashed var(--border);
-      border-radius: var(--radius-lg);
+      border: 1px dashed var(--line);
+      border-radius: var(--radius-xl);
       padding: 38px 24px;
       text-align: center;
       color: var(--muted);
     }
 
-    /* Finance Education Grid */
-    .grid-3 {
+    /* Short Financial Explainers with Visual Cards */
+    .explainer-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
+      gap: 22px;
     }
 
-    .card-box {
+    .explainer-card {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
       box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
     }
 
-    .card-num {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: var(--forest);
-      color: var(--gold-bright);
-      font-weight: 800;
-      font-size: 0.88rem;
-      margin-bottom: 14px;
+    .explainer-art svg {
+      width: 100%;
+      height: 150px;
+      display: block;
     }
 
-    .card-box h3 {
-      font-size: 1.1rem;
+    .explainer-content {
+      padding: 20px 22px 24px;
+      flex: 1;
+    }
+
+    .explainer-content h3 {
+      font-size: 1.15rem;
       color: var(--forest);
+      font-weight: 850;
       margin-bottom: 8px;
     }
 
-    .card-box p {
+    .explainer-content p {
+      color: var(--muted);
       font-size: 0.93rem;
-      color: var(--muted);
     }
 
-    /* Asset Classes & Roadmap */
-    .grid-4 {
+    /* Motivational Quotes Section */
+    .quotes-banner {
+      background: linear-gradient(135deg, var(--forest) 0%, #09422d 100%);
+      color: #ffffff;
+      border-radius: var(--radius-xl);
+      padding: 36px 28px;
+      border: 1px solid rgba(214, 164, 52, 0.35);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .quotes-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .quotes-top h2 {
+      font-size: clamp(1.45rem, 2.8vw, 2rem);
+      color: var(--gold-light);
+      font-weight: 850;
+    }
+
+    .quotes-top span {
+      font-size: 0.88rem;
+      color: #d6e6df;
+    }
+
+    .quotes-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
     }
 
-    .step-card {
-      background: var(--surface);
-      border-top: 4px solid var(--emerald);
-      border-left: 1px solid var(--border);
-      border-right: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 20px;
-      box-shadow: var(--shadow-sm);
+    .quote-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(214, 164, 52, 0.24);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
     }
 
-    .step-kicker {
-      font-size: 0.76rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: var(--emerald);
-      margin-bottom: 6px;
+    .quote-card blockquote {
+      font-size: 0.98rem;
+      font-style: italic;
+      color: #f4faf7;
+      line-height: 1.58;
     }
 
-    .step-card h3 {
-      font-size: 1.04rem;
-      color: var(--forest);
-      margin-bottom: 6px;
-    }
-
-    .step-card p {
-      font-size: 0.89rem;
-      color: var(--muted);
+    .quote-card cite {
+      font-style: normal;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      letter-spacing: 0.3px;
     }
 
     /* Footer */
     footer {
       background: var(--forest);
-      color: #dbe8e2;
-      padding: 36px 0;
-      margin-top: 18px;
+      color: #d9e7e1;
+      padding: 34px 0;
+      margin-top: 22px;
       border-top: 3px solid var(--gold);
     }
 
-    .footer-inner {
+    .footer-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
       font-size: 0.88rem;
     }
 
     @media (max-width: 960px) {
       .hero-grid,
-      .grid-3 {
+      .explainer-grid,
+      .quotes-grid {
         grid-template-columns: 1fr;
       }
 
-      .grid-4 {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .nav-links {
+      .nav-menu {
         display: none;
       }
     }
 
     @media (max-width: 560px) {
-      .hero-metrics,
-      .grid-4 {
+      .hero-badges {
         grid-template-columns: 1fr;
       }
     }
@@ -610,19 +660,19 @@
 </head>
 <body>
   <header>
-    <div class="container nav-inner">
+    <div class="container nav-row">
       <a href="#" class="brand">
-        <span class="brand-mark"></span>
+        <span class="brand-gem"></span>
         <span>MR COLLINS FINANCE</span>
       </a>
-      <nav class="nav-links">
+      <nav class="nav-menu">
         <a href="#browse-ebooks">Browse eBooks</a>
-        <a href="#investing-guide">Money &amp; Investing</a>
-        <a href="#wealth-steps">Roadmap</a>
+        <a href="#explain-finance">Financial Basics</a>
+        <a href="#money-quotes">Mindset &amp; Quotes</a>
       </nav>
-      <div class="nav-actions">
+      <div class="nav-btns">
         <a href="#browse-ebooks" class="btn btn-nav-gold">Browse eBook</a>
-        <a href="admin.html" class="btn btn-nav-ghost">Admin</a>
+        <a href="admin.html" class="btn btn-nav-admin">Admin</a>
       </div>
     </div>
   </header>
@@ -630,185 +680,228 @@
   <section class="hero">
     <div class="container hero-grid">
       <div>
-        <span class="hero-pill">PERSONAL FINANCE • INVESTING • PRACTICAL PLAYBOOKS</span>
-        <h1>Build Smarter Habits, <span>Grow Capital</span> &amp; Invest with Confidence</h1>
+        <span class="hero-tag">INVESTMENT • PERSONAL FINANCE • BUSINESS</span>
+        <h1>Learn to <span>Manage Money</span>, Invest Wisely &amp; Build Business</h1>
         <p>
-          Clear, practical finance and investing education designed to help you manage money
-          intentionally, understand how wealth compounds, and take steady steps toward financial
-          independence.
+          Practical digital guides created to help you understand money, start investing with
+          confidence, and build strong personal and business financial habits.
         </p>
-        <div class="hero-actions">
+        <div class="hero-cta">
           <a href="#browse-ebooks" class="btn btn-gold">Browse eBooks ↓</a>
-          <a href="#investing-guide" class="btn btn-ghost-light">How Investing Works</a>
+          <a href="#explain-finance" class="btn btn-outline-hero">What Is Investing &amp; Finance?</a>
         </div>
-        <div class="hero-metrics">
-          <div class="metric-card">
+        <div class="hero-badges">
+          <div class="hero-badge">
+            <strong>3 Core Tracks</strong>
+            <span>Investment, Finance &amp; Business</span>
+          </div>
+          <div class="hero-badge">
             <strong>USD ($)</strong>
-            <span>Transparent pricing</span>
+            <span>Clear global pricing</span>
           </div>
-          <div class="metric-card">
-            <strong>Actionable</strong>
-            <span>Real-world frameworks</span>
-          </div>
-          <div class="metric-card">
-            <strong>Direct Buy</strong>
-            <span>Fast checkout access</span>
+          <div class="hero-badge">
+            <strong>Instant Buy</strong>
+            <span>Direct checkout access</span>
           </div>
         </div>
       </div>
 
-      <aside class="hero-panel">
-        <h2>What You’ll Master Here</h2>
-        <ul class="panel-items">
-          <li>
-            <strong>Money Control &amp; Cash Flow</strong>
-            Track income and expenses, eliminate hidden leaks, and build reliable savings habits.
-          </li>
-          <li>
-            <strong>Investing &amp; Compounding</strong>
-            Understand risk, diversification, time horizon, and how assets grow over years.
-          </li>
-          <li>
-            <strong>Earning &amp; Business Leverage</strong>
-            Strengthen your income engine through skills, disciplined execution, and smart planning.
-          </li>
-        </ul>
-      </aside>
+      <div class="hero-visual">
+        <svg viewBox="0 0 480 340" role="img" aria-label="Wealth building visual showing investment growth, personal finance planning, and business execution">
+          <defs>
+            <linearGradient id="heroCardGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0b543a" />
+              <stop offset="100%" stop-color="#05291c" />
+            </linearGradient>
+            <linearGradient id="goldCurve" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0%" stop-color="#d6a434" />
+              <stop offset="100%" stop-color="#f7da88" />
+            </linearGradient>
+          </defs>
+          <rect width="480" height="340" rx="18" fill="url(#heroCardGrad)" />
+          <line x1="56" y1="255" x2="424" y2="255" stroke="rgba(255,255,255,0.16)" stroke-width="2" />
+          <line x1="56" y1="195" x2="424" y2="195" stroke="rgba(255,255,255,0.08)" stroke-dasharray="5 5" stroke-width="1.5" />
+          <line x1="56" y1="135" x2="424" y2="135" stroke="rgba(255,255,255,0.08)" stroke-dasharray="5 5" stroke-width="1.5" />
+
+          <!-- Growth bars -->
+          <rect x="92" y="205" width="44" height="50" rx="8" fill="rgba(255,255,255,0.14)" />
+          <rect x="176" y="172" width="44" height="83" rx="8" fill="rgba(255,255,255,0.22)" />
+          <rect x="260" y="134" width="44" height="121" rx="8" fill="rgba(214,164,52,0.35)" />
+          <rect x="344" y="88" width="44" height="167" rx="8" fill="rgba(214,164,52,0.65)" />
+
+          <!-- Compounding curve -->
+          <path d="M 114 198 C 175 170, 235 135, 366 78" fill="none" stroke="url(#goldCurve)" stroke-width="5" stroke-linecap="round" />
+          <circle cx="366" cy="78" r="8" fill="#f7da88" />
+
+          <!-- Bottom labels -->
+          <rect x="56" y="276" width="114" height="34" rx="10" fill="rgba(255,255,255,0.1)" />
+          <text x="113" y="298" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700" font-family="sans-serif">Personal Finance</text>
+
+          <rect x="183" y="276" width="114" height="34" rx="10" fill="rgba(255,255,255,0.1)" />
+          <text x="240" y="298" text-anchor="middle" fill="#f7da88" font-size="13" font-weight="700" font-family="sans-serif">Investment</text>
+
+          <rect x="310" y="276" width="114" height="34" rx="10" fill="rgba(255,255,255,0.1)" />
+          <text x="367" y="298" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700" font-family="sans-serif">Business</text>
+        </svg>
+      </div>
     </div>
   </section>
 
-  <!-- Horizontal Scrolling eBook Storefront -->
-  <section id="browse-ebooks" class="section-block">
+  <!-- Browse eBooks Shelf with Categories & Left/Right Scroll -->
+  <section id="browse-ebooks" class="sec">
     <div class="container">
-      <div class="section-header">
+      <div class="sec-head">
         <div>
           <h2>Browse eBooks</h2>
           <p>
-            Scroll left or right through our eBooks to view covers, titles, and prices. Tap
-            <strong>Read more</strong> on any book to expand its full description, or tap
-            <strong>Buy Now</strong> to get your copy.
-          </p>
-        </div>
-        <div class="carousel-controls">
-          <button type="button" class="carousel-btn" id="shelfPrevBtn" aria-label="Scroll left">‹</button>
-          <button type="button" class="carousel-btn" id="shelfNextBtn" aria-label="Scroll right">›</button>
-        </div>
-      </div>
-
-      <div id="ebookTrack" class="ebook-track" aria-live="polite">
-        <div class="shelf-message">Loading eBooks...</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Core Finance & Investing Pillars -->
-  <section id="investing-guide" class="section-block" style="padding-top: 10px;">
-    <div class="container">
-      <div class="section-header">
-        <div>
-          <h2>Finance &amp; Investing Foundations</h2>
-          <p>
-            Sustainable wealth starts with clear rules before you chase returns. Focus on these
-            core pillars as you build your financial plan.
+            Choose a category—<strong>Investment</strong>, <strong>Personal Finance</strong>, or
+            <strong>Business</strong>—and scroll left or right to explore titles, read full
+            descriptions, and buy now.
           </p>
         </div>
       </div>
 
-      <div class="grid-3">
-        <article class="card-box">
-          <span class="card-num">01</span>
-          <h3>Emergency Reserve First</h3>
-          <p>
-            Keep accessible cash reserves so unexpected bills or income dips never force you to sell
-            investments at a bad time.
-          </p>
-        </article>
-        <article class="card-box">
-          <span class="card-num">02</span>
-          <h3>Power of Compounding</h3>
-          <p>
-            Consistent contributions over time allow returns to generate their own returns—turning
-            modest starting amounts into meaningful capital.
-          </p>
-        </article>
-        <article class="card-box">
-          <span class="card-num">03</span>
-          <h3>Risk &amp; Diversification</h3>
-          <p>
-            Spread exposure across quality assets rather than betting everything on a single idea,
-            tip, or short-term trend.
-          </p>
-        </article>
-        <article class="card-box">
-          <span class="card-num">04</span>
-          <h3>Budgeting with Purpose</h3>
-          <p>
-            Give every dollar a job—covering necessities, protection, lifestyle, and investing—so
-            your money reflects your priorities.
-          </p>
-        </article>
-        <article class="card-box">
-          <span class="card-num">05</span>
-          <h3>Avoiding Emotional Traps</h3>
-          <p>
-            Fear of missing out and panic selling hurt portfolios. Having a written plan keeps your
-            decisions calm and rational.
-          </p>
-        </article>
-        <article class="card-box">
-          <span class="card-num">06</span>
-          <h3>Growing Your Earning Power</h3>
-          <p>
-            Investing works best alongside rising income. Build valuable skills, solve real problems,
-            and expand your cash surplus.
-          </p>
-        </article>
+      <div class="shelf-toolbar">
+        <div class="category-tabs" role="tablist" aria-label="eBook categories">
+          <button type="button" class="cat-tab active" data-category="All">All eBooks</button>
+          <button type="button" class="cat-tab" data-category="Investment">Investment</button>
+          <button type="button" class="cat-tab" data-category="Personal Finance">Personal Finance</button>
+          <button type="button" class="cat-tab" data-category="Business">Business</button>
+        </div>
+
+        <div class="scroll-arrows">
+          <button type="button" class="arrow-btn" id="scrollLeftBtn" aria-label="Scroll eBooks left">‹</button>
+          <button type="button" class="arrow-btn" id="scrollRightBtn" aria-label="Scroll eBooks right">›</button>
+        </div>
+      </div>
+
+      <div id="ebookShelf" class="ebook-shelf" aria-live="polite">
+        <div class="shelf-empty">Loading eBooks...</div>
       </div>
     </div>
   </section>
 
-  <!-- 4-Step Roadmap -->
-  <section id="wealth-steps" class="section-block" style="padding-top: 10px;">
+  <!-- Short Explanations of Financial Concepts -->
+  <section id="explain-finance" class="sec" style="padding-top: 8px;">
     <div class="container">
-      <div class="section-header">
+      <div class="sec-head">
         <div>
-          <h2>4 Steps to Build Financial Momentum</h2>
-          <p>A practical sequence you can follow at your own pace.</p>
+          <h2>Quick Guide: What Do These Mean?</h2>
+          <p>
+            Short, clear explanations of the three pillars behind every guide on Mr Collins Finance.
+          </p>
         </div>
       </div>
 
-      <div class="grid-4">
-        <div class="step-card">
-          <div class="step-kicker">Step 01</div>
-          <h3>Track Cash Flow</h3>
-          <p>List your monthly income, fixed bills, and variable spending to see where you stand.</p>
+      <div class="explainer-grid">
+        <article class="explainer-card">
+          <div class="explainer-art">
+            <svg viewBox="0 0 360 150" aria-hidden="true">
+              <rect width="360" height="150" fill="#e9f3ed" />
+              <circle cx="80" cy="75" r="42" fill="#0a5238" />
+              <text x="80" y="83" text-anchor="middle" fill="#f7da88" font-size="28" font-weight="800" font-family="sans-serif">$</text>
+              <path d="M 145 102 L 195 72 L 235 84 L 295 42" fill="none" stroke="#0a5238" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="295" cy="42" r="7" fill="#d6a434" />
+            </svg>
+          </div>
+          <div class="explainer-content">
+            <h3>What Is Investment?</h3>
+            <p>
+              Investing means putting money into assets—such as index funds, equities, bonds, or
+              productive ventures—with the expectation that they generate returns or grow in value
+              over time rather than sitting idle.
+            </p>
+          </div>
+        </article>
+
+        <article class="explainer-card">
+          <div class="explainer-art">
+            <svg viewBox="0 0 360 150" aria-hidden="true">
+              <rect width="360" height="150" fill="#fdf7e6" />
+              <rect x="52" y="34" width="256" height="82" rx="14" fill="#ffffff" stroke="#e4d4a6" stroke-width="2" />
+              <rect x="74" y="56" width="130" height="12" rx="6" fill="#0a5238" />
+              <rect x="74" y="78" width="85" height="10" rx="5" fill="#d6a434" />
+              <circle cx="268" cy="75" r="22" fill="#05261a" />
+              <text x="268" y="81" text-anchor="middle" fill="#f7da88" font-size="15" font-weight="800" font-family="sans-serif">100%</text>
+            </svg>
+          </div>
+          <div class="explainer-content">
+            <h3>What Is Personal Finance?</h3>
+            <p>
+              Personal finance is how you earn, budget, save, protect, and manage your own money.
+              Good personal finance gives you control over monthly expenses, builds an emergency
+              cushion, and prepares capital for the future.
+            </p>
+          </div>
+        </article>
+
+        <article class="explainer-card">
+          <div class="explainer-art">
+            <svg viewBox="0 0 360 150" aria-hidden="true">
+              <rect width="360" height="150" fill="#e9f3ed" />
+              <rect x="72" y="76" width="38" height="38" rx="6" fill="#0a5238" />
+              <rect x="122" y="56" width="38" height="58" rx="6" fill="#12704e" />
+              <rect x="172" y="36" width="38" height="78" rx="6" fill="#d6a434" />
+              <circle cx="272" cy="75" r="34" fill="#05261a" />
+              <path d="M 258 75 L 268 85 L 288 65" fill="none" stroke="#f7da88" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div class="explainer-content">
+            <h3>What Is Building a Business?</h3>
+            <p>
+              Building a business means solving a clear problem for customers, pricing your offer
+              profitably, managing cash flow, and creating repeatable systems that turn value into
+              scalable income.
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Motivational Finance Quotes -->
+  <section id="money-quotes" class="sec" style="padding-top: 8px;">
+    <div class="container">
+      <div class="quotes-banner">
+        <div class="quotes-top">
+          <h2>Motivational Money &amp; Growth Quotes</h2>
+          <span>Discipline today builds options tomorrow</span>
         </div>
-        <div class="step-card">
-          <div class="step-kicker">Step 02</div>
-          <h3>Set Safety Cash</h3>
-          <p>Build a dedicated buffer for emergencies so your everyday finances stay steady.</p>
-        </div>
-        <div class="step-card">
-          <div class="step-kicker">Step 03</div>
-          <h3>Learn &amp; Allocate</h3>
-          <p>Study how each investment works, match it to your timeline, and start thoughtfully.</p>
-        </div>
-        <div class="step-card">
-          <div class="step-kicker">Step 04</div>
-          <h3>Review &amp; Stay Consistent</h3>
-          <p>Check your progress monthly, stay disciplined, and let long-term habits compound.</p>
+
+        <div class="quotes-grid">
+          <article class="quote-card">
+            <blockquote>
+              “Do not save what is left after spending, but spend what is left after saving.”
+            </blockquote>
+            <cite>— Warren Buffett</cite>
+          </article>
+
+          <article class="quote-card">
+            <blockquote>
+              “Wealth is not just the money you make; it is the patience you keep while letting good
+              habits compound.”
+            </blockquote>
+            <cite>— Mr Collins Finance</cite>
+          </article>
+
+          <article class="quote-card">
+            <blockquote>
+              “An investment in knowledge pays the best interest.”
+            </blockquote>
+            <cite>— Benjamin Franklin</cite>
+          </article>
         </div>
       </div>
     </div>
   </section>
 
   <footer>
-    <div class="container footer-inner">
+    <div class="container footer-row">
       <div>
-        <strong>MR COLLINS FINANCE</strong> — Personal finance, business, and investing guides.
+        <strong>MR COLLINS FINANCE</strong> — Investment, Personal Finance &amp; Business guides.
       </div>
       <div>
-        For educational purposes only; not individualized financial or investment advice.
+        Educational resources only; not personalized financial, legal, or investment advice.
       </div>
     </div>
   </footer>
@@ -817,20 +910,34 @@
     const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
     const SUPABASE_ANON_KEY = "YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY";
 
-    const ebookTrack = document.getElementById("ebookTrack");
-    const shelfPrevBtn = document.getElementById("shelfPrevBtn");
-    const shelfNextBtn = document.getElementById("shelfNextBtn");
+    const ebookShelf = document.getElementById("ebookShelf");
+    const scrollLeftBtn = document.getElementById("scrollLeftBtn");
+    const scrollRightBtn = document.getElementById("scrollRightBtn");
+    const catTabs = document.querySelectorAll(".cat-tab");
 
-    shelfPrevBtn.addEventListener("click", () => {
-      ebookTrack.scrollBy({ left: -360, behavior: "smooth" });
+    let allBooksCache = [];
+    let selectedCategory = "All";
+
+    scrollLeftBtn.addEventListener("click", () => {
+      ebookShelf.scrollBy({ left: -365, behavior: "smooth" });
     });
 
-    shelfNextBtn.addEventListener("click", () => {
-      ebookTrack.scrollBy({ left: 360, behavior: "smooth" });
+    scrollRightBtn.addEventListener("click", () => {
+      ebookShelf.scrollBy({ left: 365, behavior: "smooth" });
     });
 
-    function escapeHtml(value) {
-      return String(value ?? "")
+    catTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        catTabs.forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        selectedCategory = tab.getAttribute("data-category") || "All";
+        renderFilteredBooks();
+        ebookShelf.scrollTo({ left: 0, behavior: "smooth" });
+      });
+    });
+
+    function escapeHtml(val) {
+      return String(val ?? "")
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
@@ -838,8 +945,8 @@
         .replace(/'/g, "&#39;");
     }
 
-    function formatPriceUsd(val) {
-      const n = Number(val);
+    function formatUsd(amount) {
+      const n = Number(amount);
       if (Number.isNaN(n)) return "$0";
       return "$" + n.toLocaleString("en-US", {
         minimumFractionDigits: n % 1 === 0 ? 0 : 2,
@@ -847,79 +954,71 @@
       });
     }
 
-    function safeHttpUrl(url) {
+    function safeUrl(url) {
       const clean = String(url ?? "").trim();
       return /^https?:\/\//i.test(clean) ? clean : "";
     }
 
-    function attachReadMoreHandlers() {
-      ebookTrack.querySelectorAll(".read-more-btn").forEach((btn) => {
+    function normalizeCategory(rawCat) {
+      const c = String(rawCat ?? "").trim().toLowerCase();
+      if (c.includes("invest")) return "Investment";
+      if (c.includes("business")) return "Business";
+      if (c.includes("finance") || c.includes("money") || c.includes("budget")) return "Personal Finance";
+      return rawCat && String(rawCat).trim() ? String(rawCat).trim() : "Personal Finance";
+    }
+
+    function wireReadMore() {
+      ebookShelf.querySelectorAll(".read-more-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           const targetId = btn.getAttribute("data-target");
-          const descEl = document.getElementById(targetId);
-          if (!descEl) return;
-          const isExpanded = descEl.classList.toggle("expanded");
-          btn.textContent = isExpanded ? "Read less" : "Read more";
+          const pEl = document.getElementById(targetId);
+          if (!pEl) return;
+          const open = pEl.classList.toggle("expanded");
+          btn.textContent = open ? "Read less" : "Read more";
         });
       });
     }
 
-    async function renderStorefrontEbooks() {
-      if (
-        !window.supabase ||
-        SUPABASE_URL.includes("YOUR_SUPABASE_") ||
-        SUPABASE_ANON_KEY.includes("YOUR_SUPABASE_")
-      ) {
-        ebookTrack.innerHTML =
-          '<div class="shelf-message">Add your Supabase URL and key in <code>index.html</code> to load your eBooks.</div>';
+    function renderFilteredBooks() {
+      const filtered =
+        selectedCategory === "All"
+          ? allBooksCache
+          : allBooksCache.filter((b) => normalizeCategory(b.category) === selectedCategory);
+
+      if (!filtered.length) {
+        const label = selectedCategory === "All" ? "eBooks" : `${selectedCategory} eBooks`;
+        ebookShelf.innerHTML = `<div class="shelf-empty">No ${escapeHtml(label)} published yet.</div>`;
         return;
       }
 
-      const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
-      const { data, error } = await client
-        .from("ebooks")
-        .select("id, title, price_usd, buy_url, cover_url, description, created_at")
-        .order("created_at", { ascending: false });
-
-      if (error) {
-        ebookTrack.innerHTML =
-          `<div class="shelf-message">Unable to load eBooks right now (${escapeHtml(error.message)}).</div>`;
-        return;
-      }
-
-      if (!data || data.length === 0) {
-        ebookTrack.innerHTML =
-          '<div class="shelf-message">No eBooks published yet. Sign in on the Admin page to publish your first eBook.</div>';
-        return;
-      }
-
-      ebookTrack.innerHTML = data.map((book, idx) => {
+      ebookShelf.innerHTML = filtered.map((book, index) => {
+        const catName = escapeHtml(normalizeCategory(book.category));
         const titleEsc = escapeHtml(book.title || "Untitled eBook");
-        const descText = String(book.description || "");
-        const descEsc = escapeHtml(descText);
-        const priceLabel = escapeHtml(formatPriceUsd(book.price_usd));
-        const coverUrl = safeHttpUrl(book.cover_url);
-        const buyUrl = safeHttpUrl(book.buy_url) || "#browse-ebooks";
-        const descId = `ebook-desc-${idx}`;
-        const showToggle = descText.trim().length > 125;
+        const priceEsc = escapeHtml(formatUsd(book.price_usd));
+        const descRaw = String(book.description || "");
+        const descEsc = escapeHtml(descRaw);
+        const coverUrl = safeUrl(book.cover_url);
+        const buyUrl = safeUrl(book.buy_url) || "#browse-ebooks";
+        const descId = `desc-${index}`;
+        const hasLongDesc = descRaw.trim().length > 120;
 
-        const coverBlock = coverUrl
+        const coverHtml = coverUrl
           ? `<img src="${escapeHtml(coverUrl)}" alt="${titleEsc} cover" loading="lazy" />`
-          : `<div class="ebook-cover-fallback">${titleEsc}</div>`;
+          : `<div class="book-cover-placeholder">${titleEsc}</div>`;
 
         return `
-          <article class="ebook-card">
-            <div class="ebook-cover">${coverBlock}</div>
-            <div class="ebook-content">
-              <div class="ebook-title-row">
-                <h3 class="ebook-name">${titleEsc}</h3>
-                <span class="ebook-price">${priceLabel}</span>
+          <article class="book-card">
+            <div class="book-cover">${coverHtml}</div>
+            <div class="book-body">
+              <span class="book-cat-pill">${catName}</span>
+              <div class="book-head">
+                <h3 class="book-title">${titleEsc}</h3>
+                <span class="book-price">${priceEsc}</span>
               </div>
-              <div class="ebook-desc-wrap">
-                <p id="${descId}" class="ebook-desc">${descEsc}</p>
+              <div class="book-desc-box">
+                <p id="${descId}" class="book-desc">${descEsc}</p>
                 ${
-                  showToggle
+                  hasLongDesc
                     ? `<button type="button" class="read-more-btn" data-target="${descId}">Read more</button>`
                     : ""
                 }
@@ -930,17 +1029,45 @@
                 rel="noopener noreferrer"
                 class="btn btn-buy"
               >
-                Buy Now • ${priceLabel}
+                Buy Now • ${priceEsc}
               </a>
             </div>
           </article>
         `;
       }).join("");
 
-      attachReadMoreHandlers();
+      wireReadMore();
     }
 
-    renderStorefrontEbooks();
+    async function loadStoreBooks() {
+      if (
+        !window.supabase ||
+        SUPABASE_URL.includes("YOUR_SUPABASE_") ||
+        SUPABASE_ANON_KEY.includes("YOUR_SUPABASE_")
+      ) {
+        ebookShelf.innerHTML =
+          '<div class="shelf-empty">Add your Supabase URL and key in <code>index.html</code> to load your eBooks.</div>';
+        return;
+      }
+
+      const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+      const { data, error } = await client
+        .from("ebooks")
+        .select("*")
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        ebookShelf.innerHTML =
+          `<div class="shelf-empty">Could not load eBooks right now (${escapeHtml(error.message)}).</div>`;
+        return;
+      }
+
+      allBooksCache = Array.isArray(data) ? data : [];
+      renderFilteredBooks();
+    }
+
+    loadStoreBooks();
   </script>
 </body>
 </html>
