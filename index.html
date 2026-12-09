@@ -3,249 +3,393 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MR COLLINS FINANCE | Digital Library</title>
+  <title>MR COLLINS FINANCE | Digital Guides & Books</title>
   <style>
     :root {
-      --bg-dark: #071f17;
-      --bg-card: #0d3125;
-      --emerald: #134e3a;
+      --bg-dark: #051811;
+      --bg-card: #0c2c20;
+      --bg-card-alt: #092219;
       --gold: #d4af37;
-      --gold-hover: #e5c349;
-      --text-light: #f8faf9;
-      --text-muted: #b7ccc3;
+      --gold-soft: rgba(212, 175, 55, 0.25);
+      --text-main: #ffffff;
+      --text-muted: #c7d6cf;
+      --border: #1d4d3b;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--bg-dark);
-      color: var(--text-light);
-      line-height: 1.6;
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.5;
     }
-    header {
-      background: linear-gradient(135deg, #04140e, var(--emerald));
+
+    .hero {
+      background: linear-gradient(180deg, #0b3324 0%, #061d15 100%);
       border-bottom: 2px solid var(--gold);
-      padding: 2.2rem 1.2rem;
+      padding: 36px 20px 30px;
       text-align: center;
     }
-    .brand {
-      font-size: 1.65rem;
-      font-weight: 800;
-      letter-spacing: 1.5px;
-      color: var(--gold);
-      text-transform: uppercase;
-    }
-    .tagline {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      margin-top: 0.4rem;
-      max-width: 540px;
-      margin-inline: auto;
-    }
-    .social-links {
-      margin-top: 1rem;
-      display: flex;
-      justify-content: center;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-    }
-    .social-links a {
-      color: var(--text-light);
-      text-decoration: none;
-      font-size: 0.85rem;
-      border: 1px solid var(--gold);
-      padding: 0.35rem 0.85rem;
-      border-radius: 999px;
-    }
-    .container {
-      max-width: 1050px;
+
+    .hero-inner {
+      max-width: 760px;
       margin: 0 auto;
-      padding: 1.5rem 1.1rem 3rem;
     }
-    .filters {
-      display: flex;
-      gap: 0.5rem;
-      overflow-x: auto;
-      padding-bottom: 0.75rem;
-      margin-bottom: 1.25rem;
-    }
-    .filter-btn {
-      background: var(--bg-card);
-      color: var(--text-light);
-      border: 1px solid #1f5c47;
-      padding: 0.45rem 1rem;
+
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid var(--gold-soft);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 10px;
       border-radius: 999px;
-      font-size: 0.85rem;
-      cursor: pointer;
-      white-space: nowrap;
+      margin-bottom: 12px;
     }
-    .filter-btn.active {
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: 1.85rem;
+      color: var(--gold);
+      letter-spacing: 0.03em;
+    }
+
+    .hero p {
+      margin: 0 auto 20px;
+      max-width: 540px;
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    .tiktok-btn {
+      display: inline-block;
+      text-decoration: none;
+      color: var(--text-main);
+      border: 1px solid var(--gold);
+      background: rgba(212, 175, 55, 0.12);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .tiktok-btn:hover {
       background: var(--gold);
-      color: #071f17;
-      font-weight: 700;
-      border-color: var(--gold);
+      color: var(--bg-dark);
     }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 18px 40px;
+    }
+
+    .highlights {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .highlight-box {
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .highlight-box strong {
+      display: block;
+      color: var(--gold);
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+    }
+
+    .highlight-box span {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.3rem;
+      color: var(--text-main);
+    }
+
+    .search-input {
+      width: 100%;
+      max-width: 280px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-card-alt);
+      color: var(--text-main);
+      font-size: 0.92rem;
+    }
+
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 1.25rem;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 18px;
     }
+
     .card {
       background: var(--bg-card);
-      border: 1px solid #1b4d3c;
-      border-radius: 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      justify-content: space-between;
     }
-    .cover {
+
+    .cover-wrap {
       width: 100%;
-      aspect-ratio: 3 / 4;
-      object-fit: cover;
-      background: #051711;
+      aspect-ratio: 4 / 3;
+      background: #061a13;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
     }
+
+    .cover-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cover-placeholder {
+      padding: 16px;
+      text-align: center;
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
     .card-body {
-      padding: 1.1rem;
+      padding: 16px;
+      flex: 1;
       display: flex;
       flex-direction: column;
-      flex: 1;
     }
-    .category-badge {
-      align-self: flex-start;
-      background: rgba(212, 175, 55, 0.16);
+
+    .price {
       color: var(--gold);
-      font-size: 0.75rem;
       font-weight: 700;
-      padding: 0.2rem 0.65rem;
-      border-radius: 6px;
-      text-transform: uppercase;
-      margin-bottom: 0.55rem;
+      font-size: 1.05rem;
+      margin-bottom: 6px;
     }
+
     .book-title {
+      margin: 0 0 8px;
       font-size: 1.15rem;
-      font-weight: 700;
-      margin-bottom: 0.5rem;
+      color: var(--text-main);
     }
+
     .book-desc {
+      margin: 0 0 16px;
       color: var(--text-muted);
-      font-size: 0.9rem;
-      margin-bottom: 1.2rem;
+      font-size: 0.92rem;
       flex: 1;
     }
+
     .buy-btn {
       display: block;
       text-align: center;
-      background: var(--gold);
-      color: #071f17;
-      font-weight: 800;
       text-decoration: none;
-      padding: 0.8rem 1rem;
-      border-radius: 10px;
-      transition: background 0.2s;
+      background: var(--gold);
+      color: var(--bg-dark);
+      font-weight: 700;
+      padding: 11px 14px;
+      border-radius: 8px;
+      font-size: 0.95rem;
     }
-    .buy-btn:hover { background: var(--gold-hover); }
-    .empty-state {
-      text-align: center;
-      padding: 3rem 1rem;
+
+    .buy-btn.disabled {
+      background: #1b4335;
       color: var(--text-muted);
-      background: var(--bg-card);
-      border-radius: 14px;
-      border: 1px dashed #24634d;
+      pointer-events: none;
     }
+
+    .empty-banner {
+      background: var(--bg-card-alt);
+      border: 1px dashed var(--gold);
+      border-radius: 12px;
+      padding: 18px;
+      text-align: center;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
     footer {
+      border-top: 1px solid var(--border);
       text-align: center;
-      padding: 1.5rem;
+      padding: 20px;
       color: var(--text-muted);
-      font-size: 0.82rem;
-      border-top: 1px solid #163f31;
+      font-size: 0.85rem;
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand">MR COLLINS FINANCE</div>
-    <p class="tagline">Practical guides on saving, budgeting, investing, and building long-term financial clarity.</p>
-    <div class="social-links">
-      <a href="https://www.tiktok.com/@mrcollinsfinance" target="_blank" rel="noopener">TikTok @mrcollinsfinance</a>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="badge">Personal Finance Library</div>
+      <h1>MR COLLINS FINANCE</h1>
+      <p>Practical guides on saving, budgeting, investing, and building long-term financial clarity.</p>
+      <a class="tiktok-btn" href="https://www.tiktok.com/@mrcollinsfinance" target="_blank" rel="noopener noreferrer">
+        TikTok @mrcollinsfinance
+      </a>
     </div>
   </header>
 
   <main class="container">
-    <div class="filters" id="filters"></div>
-    <div class="grid" id="bookGrid"></div>
-    <div class="empty-state" id="emptyState" style="display:none;">
-      New finance eBooks are being added soon. Check back shortly!
+    <section class="highlights" aria-label="Highlights">
+      <div class="highlight-box">
+        <strong>Actionable Money Playbooks</strong>
+        <span>Clear frameworks for everyday budgeting, saving, and smart investing.</span>
+      </div>
+      <div class="highlight-box">
+        <strong>Beginner-Friendly</strong>
+        <span>Broken down in plain language without confusing financial jargon.</span>
+      </div>
+      <div class="highlight-box">
+        <strong>Instant Digital Access</strong>
+        <span>Pick a guide and head straight to checkout once published.</span>
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <h2 class="section-title">Available Books & Guides</h2>
+      <input
+        type="search"
+        id="searchInput"
+        class="search-input"
+        placeholder="Search books by title or topic..."
+        oninput="filterBooks()"
+      />
     </div>
+
+    <div id="emptyBanner" class="empty-banner" style="display: none;">
+      No books have been published to <code>books.json</code> yet. Add your books from <strong>admin.html</strong> and they will appear here automatically.
+    </div>
+
+    <div id="booksGrid" class="grid"></div>
   </main>
 
   <footer>
-    &copy; <span id="year"></span> MR COLLINS FINANCE. All rights reserved.
+    &copy; 2026 MR COLLINS FINANCE. All rights reserved.
   </footer>
 
   <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
     let allBooks = [];
-    let selectedCategory = 'All';
 
-    async function loadBooks() {
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderCards(items, isPlaceholder = false) {
+      const grid = document.getElementById("booksGrid");
+      if (!items.length) {
+        grid.innerHTML = `<p style="color:#c7d6cf;">No matching books found.</p>`;
+        return;
+      }
+
+      grid.innerHTML = items.map(book => {
+        const title = escapeHtml(book.title || "Untitled Guide");
+        const price = escapeHtml(book.price || "Coming Soon");
+        const desc = escapeHtml(book.description || "Practical personal finance guide.");
+        const cover = (book.cover || "").trim();
+        const link = (book.link || "").trim();
+
+        const coverHtml = cover
+          ? `<img src="${escapeHtml(cover)}" alt="${title}" onerror="this.parentElement.innerHTML='<div class=\\'cover-placeholder\\'>${title}</div>';" />`
+          : `<div class="cover-placeholder">${title}</div>`;
+
+        const buttonHtml = !isPlaceholder && link
+          ? `<a class="buy-btn" href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer">Get This Book</a>`
+          : `<span class="buy-btn disabled">${isPlaceholder ? "Publishing Soon" : "Link Coming Soon"}</span>`;
+
+        return `
+          <article class="card">
+            <div class="cover-wrap">${coverHtml}</div>
+            <div class="card-body">
+              <div class="price">${price}</div>
+              <h3 class="book-title">${title}</h3>
+              <p class="book-desc">${desc}</p>
+              ${buttonHtml}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function filterBooks() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      if (!allBooks.length) return;
+      const filtered = allBooks.filter(b =>
+        (b.title || "").toLowerCase().includes(q) ||
+        (b.description || "").toLowerCase().includes(q) ||
+        (b.price || "").toLowerCase().includes(q)
+      );
+      renderCards(filtered, false);
+    }
+
+    async function loadCatalog() {
+      const banner = document.getElementById("emptyBanner");
       try {
-        const res = await fetch('books.json?v=' + Date.now());
-        allBooks = await res.json();
-        renderFilters();
-        renderBooks();
+        const res = await fetch(`./books.json?t=${Date.now()}`);
+        if (!res.ok) throw new Error("Failed to load books.json");
+        const data = await res.json();
+
+        if (Array.isArray(data) && data.length > 0) {
+          allBooks = data;
+          banner.style.display = "none";
+          renderCards(allBooks, false);
+        } else {
+          allBooks = [];
+          banner.style.display = "block";
+          renderCards([
+            {
+              title: "Saving & Budgeting Blueprint",
+              price: "Upcoming",
+              description: "Learn how to track expenses, stop living paycheck to paycheck, and build steady savings habits."
+            },
+            {
+              title: "Smart Investing Foundations",
+              price: "Upcoming",
+              description: "Understand core investment vehicles, risk management, and long-term wealth building."
+            }
+          ], true);
+        }
       } catch (err) {
-        document.getElementById('emptyState').style.display = 'block';
+        banner.style.display = "block";
+        renderCards([], false);
       }
     }
 
-    function renderFilters() {
-      const filtersEl = document.getElementById('filters');
-      if (!allBooks.length) {
-        filtersEl.innerHTML = '';
-        return;
-      }
-      const categories = ['All', ...new Set(allBooks.map(b => b.category).filter(Boolean))];
-      filtersEl.innerHTML = categories.map(cat => `
-        <button class="filter-btn ${cat === selectedCategory ? 'active' : ''}" onclick="setCategory('${cat.replace(/'/g, "\\'")}')">
-          ${cat}
-        </button>
-      `).join('');
-    }
-
-    function setCategory(cat) {
-      selectedCategory = cat;
-      renderFilters();
-      renderBooks();
-    }
-
-    function renderBooks() {
-      const grid = document.getElementById('bookGrid');
-      const empty = document.getElementById('emptyState');
-      const filtered = selectedCategory === 'All'
-        ? allBooks
-        : allBooks.filter(b => b.category === selectedCategory);
-
-      if (!filtered.length) {
-        grid.innerHTML = '';
-        empty.style.display = 'block';
-        return;
-      }
-
-      empty.style.display = 'none';
-      grid.innerHTML = filtered.map(book => `
-        <article class="card">
-          <img class="cover" src="${book.cover}" alt="${book.title}" loading="lazy" />
-          <div class="card-body">
-            <span class="category-badge">${book.category || 'Finance'}</span>
-            <h2 class="book-title">${book.title}</h2>
-            <p class="book-desc">${book.description}</p>
-            <a class="buy-btn" href="${book.selarLink}" target="_blank" rel="noopener">Buy on Selar</a>
-          </div>
-        </article>
-      `).join('');
-    }
-
-    loadBooks();
+    loadCatalog();
   </script>
 </body>
 </html>
